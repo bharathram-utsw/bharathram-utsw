@@ -19,74 +19,84 @@ const formattedDate = date.toLocaleDateString('en-US', {
 ---
 
 <BaseLayout title={title} description={excerpt}>
-  <article class="container article">
-    <a class="mono article__back" href={withBase('/news')}>← Back to News</a>
-    <header class="article__header">
-      <p class="mono article__date"><time datetime={date.toISOString()}>{formattedDate}</time></p>
-      <h1>{title}</h1>
-      {
-        tags.length > 0 && (
-          <ul class="article__tags">
-            {tags.map((tag) => (
-              <li class="mono">{tag}</li>
-            ))}
-          </ul>
-        )
-      }
-    </header>
-    <div class="prose article__body">
-      <slot />
-    </div>
-  </article>
+  <div class="page page-body">
+    <article class="column article">
+      <p class="mono article__date">
+        <time datetime={date.toISOString()}>{formattedDate}</time>
+      </p>
+      <h1 class="article__title">{title}</h1>
+
+      <div class="prose article__body">
+        <slot />
+      </div>
+
+      <footer class="article__foot">
+        {
+          tags.length > 0 && (
+            <p class="article__tags">
+              {tags.map((tag, i) => (
+                <>
+                  {i > 0 && <span aria-hidden="true"> · </span>}
+                  {tag}
+                </>
+              ))}
+            </p>
+          )
+        }
+        <a class="more-link" href={withBase('/news')}>← All news</a>
+      </footer>
+    </article>
+  </div>
 </BaseLayout>
 
 <style>
-  .article {
-    max-width: var(--prose-width);
-    padding-block: var(--space-6);
-  }
-
-  .article__back {
-    display: inline-block;
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
-    text-decoration: none;
-    margin-bottom: var(--space-4);
-  }
-
-  .article__back:hover {
-    color: var(--color-accent);
-  }
-
-  .article__header {
-    margin-bottom: var(--space-4);
-  }
-
   .article__date {
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
-    margin-bottom: var(--space-1);
+    font-size: var(--size-caption-sm);
+    color: var(--ink-mute);
   }
 
-  .article__tags {
-    display: flex;
-    gap: var(--space-2);
-    margin-top: var(--space-2);
+  .article__title {
+    margin-top: var(--space-12);
   }
 
-  .article__tags li {
-    font-size: var(--text-xs);
-    color: var(--color-text-muted);
-    border: 1px solid var(--color-border);
-    padding: 0.15em 0.55em;
-  }
-
-  .article__body :global(p) {
-    margin-top: var(--space-3);
+  .article__body {
+    margin-top: var(--space-32);
+    font-size: var(--size-body);
   }
 
   .article__body :global(h2) {
-    margin-top: var(--space-5);
-    margin-bottom: var(--space-2);
+    font-size: var(--size-h4);
+    line-height: var(--line-h4);
+  }
+
+  .article__body :global(h3) {
+    font-size: var(--size-h5);
+    line-height: var(--line-h5);
+  }
+
+  .article__body :global(blockquote) {
+    margin: var(--space-32) 0;
+    padding-left: var(--space-24);
+    border-left: 1px solid var(--rule-mid);
+    font-style: italic;
+    color: var(--ink-mute);
+  }
+
+  .article__body :global(img) {
+    margin-top: var(--space-32);
+    border-radius: var(--radius);
+  }
+
+  .article__foot {
+    margin-top: var(--space-56);
+    padding-top: var(--space-20);
+    border-top: 1px solid var(--rule-mid);
+  }
+
+  .article__tags {
+    margin-bottom: var(--space-12);
+    font-size: var(--size-caption-sm);
+    font-style: italic;
+    color: var(--ink-faint);
   }
 </style>

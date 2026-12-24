@@ -1,114 +1,77 @@
 ---
-// A persistent taskbar, not an in-flow footer — fixed to the viewport
-// bottom on every page, the way a Windows-style taskbar never scrolls
-// away, so page length never determines when it shows up. Nav now lives
-// in the header's icon menu (see SiteHeader.astro), so this is just the
-// system-tray clock — the one piece of taskbar chrome that's genuinely its
-// own thing, not a duplicate of nav that already lives elsewhere.
+// The one dark surface on the site, and the last thing on every page: a
+// low band rather than a slab, so the page runs out of paper and lands on
+// a single line of ink. There is no section list in it — the header
+// carries the same five links, and repeating them is what turns a footer
+// into furniture. BaseLayout watches it (#site-foot) and darkens the html
+// background while it's in view, so overscroll matches.
+const year = new Date().getFullYear();
+
+const addressLines = [
+  'Department of Ophthalmology',
+  'UT Southwestern Medical Center',
+  '5323 Harry Hines Blvd, Dallas, TX 75390',
+];
 ---
 
-<footer class="taskbar">
-  <button type="button" class="mono taskbar__theme-toggle" id="taskbar-theme-toggle" aria-pressed="false">
-    Night vision
-  </button>
-  <div class="taskbar__tray">
-    <span class="mono taskbar__clock" id="taskbar-clock" aria-hidden="true"></span>
+<footer class="foot" id="site-foot">
+  <div class="page foot__inner">
+    <p class="foot__name">Mondal Lab</p>
+    <p class="foot__address">{addressLines.join(' · ')}</p>
+  </div>
+
+  <div class="page foot__rule">
+    <p class="mono foot__fine">© {year} Mondal Lab · UT Southwestern Medical Center</p>
   </div>
 </footer>
 
 <style>
-  .taskbar {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 30;
-    display: flex;
-    align-items: stretch;
-    justify-content: flex-end;
-    height: var(--taskbar-height);
-    background: var(--color-bg-raised);
-    border-top: 1px solid var(--color-border);
+  .foot {
+    background: #141413;
+    color: #f5f4ed;
+    margin-top: var(--space-80);
+    padding-block: var(--space-32) var(--space-20);
+    /* Never squeezed by the body's flex layout — the band keeps its full
+       height and main gives way instead. */
+    flex-shrink: 0;
   }
 
-  .taskbar__theme-toggle {
-    display: flex;
-    align-items: center;
-    padding-inline: var(--space-3);
-    border-top: none;
-    border-right: none;
-    border-bottom: none;
-    border-left: 1px solid var(--color-border);
-    background: none;
-    font-size: var(--text-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-    color: var(--color-text-muted);
-    cursor: pointer;
-    transition: color 0.15s var(--ease-out), background 0.15s var(--ease-out);
+  /* Home sizes itself to one screen, and there the band is already pinned
+     to the bottom edge — a top margin would only push the page past a
+     screen and give it 30px of scroll for nothing. */
+  :global(.main--one-screen) + .foot {
+    margin-top: 0;
   }
 
-  .taskbar__theme-toggle:hover {
-    background: var(--color-bg-inset);
-    color: var(--color-text);
+  .foot__inner {
+    padding-bottom: var(--space-20);
   }
 
-  .taskbar__theme-toggle[aria-pressed='true'] {
-    color: var(--color-accent);
+  .foot__name {
+    font-size: var(--size-body);
+    font-weight: 300;
+    line-height: var(--line-body);
   }
 
-  .taskbar__tray {
-    display: flex;
-    align-items: center;
-    padding-inline: var(--space-3);
-    border-left: 1px solid var(--color-border);
-    font-size: var(--text-xs);
-    color: var(--color-text-muted);
+  .foot__address {
+    margin-top: var(--space-6);
+    font-size: var(--size-caption);
+    font-style: italic;
+    line-height: 1.7;
+    color: #918f87;
+  }
+
+  .foot__rule {
+    padding-top: var(--space-16);
+    border-top: 1px solid #2f2e2c;
+  }
+
+  .foot__fine {
+    font-size: var(--size-caption-sm);
+    color: #73726c;
+  }
+
+  .foot :focus-visible {
+    outline-color: #918f87;
   }
 </style>
-
-<script>
-  const clockEl = document.getElementById('taskbar-clock');
-
-  function updateClock() {
-    if (!clockEl) return;
-    clockEl.textContent = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
-  }
-
-  updateClock();
-  setInterval(updateClock, 15000);
-
-  // "Night vision" — a full color inversion (white/black swap, blue
-  // accent to red), not a conventional dark-mode restyle. The [data-theme]
-  // attribute drives the token overrides in tokens.css; BaseLayout's early
-  // inline <head> script applies the stored choice before first paint so
-  // there's no flash of the wrong theme.
-  const themeToggle = document.getElementById('taskbar-theme-toggle');
-
-  function syncToggleLabel() {
-    const active = document.documentElement.dataset.theme === 'night';
-    themeToggle?.setAttribute('aria-pressed', String(active));
-    if (themeToggle) themeToggle.textContent = active ? 'Day vision' : 'Night vision';
-  }
-
-  syncToggleLabel();
-
-  themeToggle?.addEventListener('click', () => {
-    const next = document.documentElement.dataset.theme === 'night' ? '' : 'night';
-    if (next) {
-      document.documentElement.dataset.theme = next;
-    } else {
-      delete document.documentElement.dataset.theme;
-    }
-    try {
-      localStorage.setItem('theme', next);
-    } catch (e) {
-      /* localStorage unavailable — theme still applies for this page view */
-    }
-    syncToggleLabel();
-    // Anything that reads color tokens into JS state once (canvas drawings,
-    // chiefly) needs telling the tokens just changed — CSS custom
-    // properties don't trigger any DOM event on their own.
-    window.dispatchEvent(new CustomEvent('themechange'));
-  });
-</script>

@@ -1,20 +1,20 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import SectionHeading from '../components/SectionHeading.astro';
 import ContactBlock from '../components/ContactBlock.astro';
 ---
 
 <BaseLayout title="Contact" description="Contact the Mondal Lab at UT Southwestern Medical Center.">
-  <div class="container contact-page">
-    <SectionHeading level="h1">Contact</SectionHeading>
-    <div class="reveal">
-      <ContactBlock />
-    </div>
+  <div class="page page-body">
+    <header class="column contact__head rise">
+      <h1>Contact</h1>
+    </header>
+
+    <ContactBlock />
   </div>
 </BaseLayout>
 
 <style>
-  .contact-page {
-    padding-block: var(--space-6);
+  .contact__head {
+    margin-bottom: var(--space-48);
   }
 </style>

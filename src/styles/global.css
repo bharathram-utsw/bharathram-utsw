@@ -1,14 +1,16 @@
 @import './tokens.css';
-@import './network-motif.css';
 
-/* Self-hosted fonts via @fontsource — no external CDN request */
-@import '@fontsource/inter/400.css';
-@import '@fontsource/inter/500.css';
-@import '@fontsource/inter/600.css';
+/* Self-hosted via @fontsource — no external CDN request.
+   Source Serif 4 carries the whole site, so it needs real range: Light for
+   large headings (a 2.5rem heading set in Regular reads heavy and bloggy),
+   Regular for text, Semibold for the few places something must stand out,
+   and true italics — the italic is a working part of the hierarchy here,
+   not an emphasis afterthought. */
+@import '@fontsource/source-serif-4/300.css';
+@import '@fontsource/source-serif-4/400.css';
+@import '@fontsource/source-serif-4/400-italic.css';
+@import '@fontsource/source-serif-4/600.css';
 @import '@fontsource/ibm-plex-mono/400.css';
-@import '@fontsource/ibm-plex-mono/500.css';
-@import '@fontsource/ibm-plex-mono/600.css';
-@import '@fontsource/archivo/900.css';
 
 /* ---- Reset ---- */
 *,
@@ -17,16 +19,12 @@
   box-sizing: border-box;
 }
 
-html {
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
-
 body,
 h1,
 h2,
 h3,
 h4,
+h5,
 p,
 figure,
 blockquote,
@@ -44,7 +42,8 @@ ol[class] {
 
 img,
 picture,
-svg {
+svg,
+iframe {
   max-width: 100%;
   display: block;
 }
@@ -54,187 +53,510 @@ button,
 textarea,
 select {
   font: inherit;
+  color: inherit;
 }
 
 /* ---- Base ---- */
 html {
   color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--bar-height) + var(--space-32));
+  background: var(--paper);
+  /* The footer is a dark slab. When it's in view the page behind the
+     overscroll area matches it, so pulling past the bottom reveals more
+     footer rather than a strip of white — `at-foot` is toggled by a small
+     observer in BaseLayout. */
+  transition: background-color 0.4s var(--ease);
+}
+
+html.at-foot {
+  background: #141413;
+}
+
+/* Selected text takes the institutional blue at highlighter strength
+   rather than the browser's default cobalt, which is the one colour a
+   reader can summon that the design otherwise never shows them. */
+::selection {
+  background: var(--utsw-wash);
+  color: var(--ink);
 }
 
 body {
-  background: var(--color-bg);
-  color: var(--color-text);
-  font-family: var(--font-sans);
-  font-size: var(--text-base);
-  line-height: var(--leading-body);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: var(--size-body);
+  line-height: var(--line-body);
+  font-synthesis-weight: none;
   -webkit-font-smoothing: antialiased;
-  /* SiteHeader and SiteFooter are both fixed, out of normal flow — reserve
-     their heights so neither one ever covers real content. */
-  padding-top: var(--header-height);
-  padding-bottom: var(--taskbar-height);
+  -moz-osx-font-smoothing: grayscale;
+  /* The dark footer always lands on the bottom edge of the screen, even
+     on a page as short as Home: main takes whatever height is left over,
+     so the slab sits flush at the bottom rather than ending halfway up
+     with paper below it. On a page taller than the screen this does
+     nothing at all and the footer scrolls normally. dvh first, so mobile
+     browser chrome doesn't push it out of view. */
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
 }
 
+main {
+  flex: 1 0 auto;
+}
+
+/* Home: whatever height is left between the header and the footer band is
+   main's, and the one block of content sits in the middle of it rather
+   than clinging to the top with a field of paper underneath. */
+.main--one-screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Headings are light, not bold. At these sizes the weight contrast against
+   body text is already enough, and Light keeps a 2.5rem line from
+   shouting.
+
+   They are also the one place the institutional blue appears in the type.
+   A heading is a short line with air around it, so the colour reads as a
+   marker for where a section begins; the paragraphs under it stay ink.
+   Entry titles inside a list (a paper, a person, a post) set themselves
+   back to ink — a column of blue titles would turn the blue into a second
+   body colour and stop marking anything. */
 h1,
 h2,
 h3,
-h4 {
-  font-family: var(--font-display);
-  font-weight: 900;
-  line-height: var(--leading-tight);
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
-  color: var(--color-text);
+h4,
+h5 {
+  font-family: var(--serif);
+  font-weight: 300;
+  color: var(--utsw);
+  text-wrap: balance;
 }
 
 h1 {
-  font-size: var(--text-4xl);
-  letter-spacing: 0.005em;
-}
-h2 {
-  font-size: var(--text-3xl);
-}
-h3 {
-  font-size: var(--text-2xl);
-}
-h4 {
-  font-size: var(--text-lg);
+  font-size: var(--size-h1);
+  line-height: var(--line-h1);
+  letter-spacing: -0.012em;
 }
 
+h2 {
+  font-size: var(--size-h2);
+  line-height: var(--line-h2);
+  letter-spacing: -0.008em;
+}
+
+h3 {
+  font-size: var(--size-h3);
+  line-height: var(--line-h3);
+}
+
+h4 {
+  font-size: var(--size-h4);
+  line-height: var(--line-h4);
+  font-weight: 400;
+}
+
+h5 {
+  font-size: var(--size-h5);
+  line-height: var(--line-h5);
+  font-weight: 400;
+}
+
+/* Links are ink, never a color. The underline is the signal — it sits far
+   enough off the baseline to clear a serif's descenders, and lightens on
+   hover instead of the text changing color. */
 a {
-  color: var(--color-accent);
+  color: inherit;
+  text-decoration-line: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.15em;
-  transition: color 0.15s var(--ease-out);
+  text-decoration-color: var(--rule-mid);
+  text-underline-offset: 0.18em;
+  transition:
+    text-decoration-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
 }
 
 a:hover {
-  color: var(--color-accent-strong);
+  text-decoration-color: var(--ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-focus-ring);
-  outline-offset: 2px;
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: var(--radius);
 }
 
 code,
 pre,
-kbd {
-  font-family: var(--font-mono);
+kbd,
+samp {
+  font-family: var(--mono);
+  font-size: 0.92em;
 }
 
 cite {
-  font-style: normal;
+  font-style: italic;
 }
 
-/* ---- Utilities ---- */
-.mono {
-  font-family: var(--font-mono);
+strong,
+b {
+  font-weight: 600;
 }
 
-/* Bracket-wrapped label — the `[ ]` device, used as structure (every eyebrow
-   site-wide) rather than a one-off decoration. Brackets are generated
-   content so the underlying text stays copy/paste-clean. */
+hr {
+  border: 0;
+  border-top: 1px solid var(--rule-mid);
+  margin: 0;
+}
+
+/* Italic, regular-weight table headers — an editorial convention that
+   avoids bolding a whole row to mark it. */
+th {
+  font-style: italic;
+  font-weight: 400;
+  text-align: left;
+}
+
+::selection {
+  background: var(--paper-sunk);
+}
+
+/* ---- Layout ----
+   Three measures, all centered, all with the same gutter: .page is the
+   outer bound, .wide is for lists and figures, .column is the reading
+   measure. Nesting a .column inside a .page is the normal case. */
+.page {
+  width: 100%;
+  max-width: calc(var(--width-page) + 2 * var(--page-margin));
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+}
+
+.wide {
+  width: 100%;
+  max-width: var(--width-wide);
+}
+
+.column {
+  width: 100%;
+  max-width: var(--width-column);
+}
+
+/* Vertical rhythm for a whole page of content between the bars */
+.page-body {
+  padding-block: var(--space-56) var(--space-96);
+}
+
+/* ---- Type utilities ---- */
+
+/* The small uppercase label that marks what a block is. Used above a
+   heading, as a section divider, and as a column header in lists — it is
+   the only place letterspacing appears on this site. */
 .eyebrow {
   display: block;
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  letter-spacing: 0.08em;
+  font-size: var(--size-eyebrow);
+  line-height: 1.58;
+  font-weight: 400;
+  letter-spacing: var(--tracking-eyebrow);
   text-transform: uppercase;
-  color: var(--color-accent);
-  margin-bottom: var(--space-1);
+  color: var(--ink-mute);
 }
 
-.eyebrow::before {
-  content: '[ ';
-}
-
-.eyebrow::after {
-  content: ' ]';
-}
-
-/* Corner-bracket frame — an alternative to a full .widget border for
-   graph/data panels (e.g. PublicationNetwork's canvas), so not every panel
-   on a page is the same rectangle. Two opposing corner marks, like a
-   viewfinder crop mark, pure CSS (no extra markup). */
-.corner-frame {
-  position: relative;
-}
-
-.corner-frame::before,
-.corner-frame::after {
-  content: '';
-  position: absolute;
-  width: 18px;
-  height: 18px;
-  pointer-events: none;
-  z-index: 2;
-}
-
-.corner-frame::before {
-  top: 0;
-  left: 0;
-  border-top: 2px solid var(--color-border-strong);
-  border-left: 2px solid var(--color-border-strong);
-}
-
-.corner-frame::after {
-  bottom: 0;
-  right: 0;
-  border-bottom: 2px solid var(--color-border-strong);
-  border-right: 2px solid var(--color-border-strong);
-}
-
-/* "OS widget" cell — the base hairline-bordered panel every block of
-   content on this branch sits in (dashboard widgets, contact rows,
-   research/team panels), not just the homepage bento row. */
-.widget {
-  background: var(--color-bg-raised);
-  padding: var(--space-3);
-  box-shadow: var(--shadow-card);
-}
-
-.widget__label {
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
+/* An eyebrow doing the job of a subsection heading, with the rule that
+   usually comes with it. It's a heading, so it takes the heading blue. */
+.subhead {
+  display: block;
+  font-size: var(--size-eyebrow);
+  line-height: 1.58;
+  font-weight: 400;
+  letter-spacing: var(--tracking-eyebrow);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--color-text-muted);
-  border-bottom: 1px solid var(--color-border);
-  padding-bottom: var(--space-2);
-  margin-bottom: var(--space-2);
+  color: var(--utsw);
+  padding-bottom: var(--space-8);
+  border-bottom: 1px solid var(--rule-strong);
 }
 
-.widget__label::before {
-  content: '[ ';
+/* The paragraph directly under an h1: the standfirst. Larger than body,
+   and in ink — the blue stops at the heading, so the title is the mark
+   and the sentence under it is simply the first thing you read. */
+.lede {
+  font-size: calc(var(--size-body) * 1.12);
+  line-height: var(--line-prose);
+  color: var(--ink-soft);
 }
 
-.widget__label::after {
-  content: ' ]';
-}
-
-/* Centered, not full-bleed — content settles into --content-width and
-   gets equal space on both sides on wide screens ("padding from the
-   middle") instead of stretching edge to edge with padding on the left
-   only balanced by more empty room on the right. Padding scales off a %
-   of the container's own (now-capped) width rather than vw — vw is
-   relative to the viewport, so past --content-width it would keep
-   growing on top of the auto-margins already doing that job, squeezing
-   the inner content narrower than intended. The one exception is the
-   Home hero (Mondal Lab + the Circos graph) — see .home__hero's own
-   full-bleed override — which stays edge-to-edge on purpose. */
-.container {
-  width: 100%;
-  max-width: var(--content-width);
-  margin-inline: auto;
-  padding-inline: clamp(var(--space-4), 5%, var(--space-6));
-}
-
+/* text-wrap: pretty costs the browser a little extra line-breaking work
+   and buys back the orphan on the last line of every paragraph, which is
+   the most visible flaw in a page that is mostly paragraphs. Hyphenation
+   is on only in prose: in a 740px measure the alternative is a ragged
+   right edge with holes in it. */
 .prose {
-  max-width: var(--prose-width);
+  line-height: var(--line-prose);
+  color: var(--ink-soft);
+  text-wrap: pretty;
+  hyphens: auto;
+  hyphenate-limit-chars: 8 4 4;
 }
 
-.prose p + p {
-  margin-top: var(--space-2);
+.lede,
+.caption,
+.entry__excerpt,
+.pub__summary {
+  text-wrap: pretty;
+}
+
+.prose > p + p,
+.prose > ul + p,
+.prose > p + ul {
+  margin-top: var(--space-20);
+}
+
+.prose :is(h2, h3, h4) {
+  margin-top: var(--space-40);
+  color: var(--ink);
+}
+
+.prose :is(h2, h3, h4) + p {
+  margin-top: var(--space-12);
+}
+
+.prose ul {
+  padding-left: 1.1em;
+  margin: 0;
+}
+
+.prose li + li {
+  margin-top: var(--space-8);
+}
+
+.prose a {
+  text-decoration-color: var(--ink-faint);
+}
+
+.mono {
+  font-family: var(--mono);
+  font-size: var(--size-caption);
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Secondary information set in italic rather than in a smaller size or a
+   lighter grey — roles, journal names, captions. */
+.meta {
+  font-style: italic;
+  color: var(--ink-mute);
+}
+
+.caption {
+  font-style: italic;
+  font-size: var(--size-caption);
+  line-height: 1.5;
+  color: var(--ink-mute);
+}
+
+/* A link that should not announce itself with an underline until hovered:
+   titles in a list, where every row would otherwise be underlined. */
+.quiet-link {
+  text-decoration-color: transparent;
+}
+
+.quiet-link:hover {
+  text-decoration-color: var(--rule-mid);
+}
+
+/* The "→" link at the end of a section */
+.more-link {
+  display: inline-block;
+  font-size: var(--size-caption);
+  color: var(--ink-mute);
+  text-decoration-color: transparent;
+}
+
+.more-link:hover {
+  color: var(--ink);
+  text-decoration-color: var(--rule-mid);
+}
+
+/* ---- Lists of things ----
+   The core pattern of this site: rows separated by a hairline, with no box
+   around any of them. */
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.rows > li {
+  border-bottom: 1px solid var(--rule);
+}
+
+/* ---- Borrowed from the reference article page ----------------------
+   Four patterns, used inside Research, Publications, News and Contact.
+
+   1. .callout — a paragraph fenced between two dotted rules with a
+      centred mono label sitting on the top one. The reference uses it for
+      the one sentence that says why the piece matters.
+   2. .section-head — a heading on the left, a small mono control or count
+      on the right, sharing a baseline over a rule.
+   3. .disclosure — a numbered row that opens. The claim stays visible;
+      everything behind it is a click away.
+   4. .fig — a figure caption with its label hanging in the left margin. */
+
+/* Dotted, not solid: it separates without closing the page off, which is
+   what the reference uses everywhere a block of text is fenced. */
+.callout {
+  padding-block: var(--space-24) var(--space-32);
+  border-block: 1px dotted var(--rule-mid);
+  text-align: center;
+}
+
+.callout__label {
+  margin-bottom: var(--space-20);
+  color: var(--ink-mute);
+}
+
+.callout p {
+  margin-inline: auto;
+  max-width: 54ch;
+  text-align: left;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-24);
+  padding-bottom: var(--space-12);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.section-head h2 {
+  font-size: var(--size-h3);
+  line-height: var(--line-h3);
+}
+
+.section-head__aside {
+  flex-shrink: 0;
+  color: var(--ink-mute);
+}
+
+/* The row itself is the summary; `open` only adds the body underneath, so
+   nothing moves except what the reader asked for. */
+.disclosure {
+  border-bottom: 1px dotted var(--rule-mid);
+}
+
+.disclosure > summary {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) 1.5rem;
+  gap: var(--space-16);
+  align-items: start;
+  padding-block: var(--space-20);
+  cursor: pointer;
+  list-style: none;
+}
+
+.disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.disclosure__index {
+  font-size: var(--size-caption-sm);
+  color: var(--ink-mute);
+  padding-top: 0.4em;
+}
+
+/* A plus that becomes a minus. Drawn in text rather than as an icon: it is
+   the same mono face as everything else in the margins. */
+.disclosure__mark {
+  justify-self: end;
+  font-family: var(--mono);
+  font-size: var(--size-caption);
+  color: var(--ink-mute);
+  padding-top: 0.3em;
+  transition: color var(--dur) var(--ease);
+}
+
+.disclosure__mark::after {
+  content: '+';
+}
+
+.disclosure[open] .disclosure__mark::after {
+  content: '−';
+}
+
+.disclosure > summary:hover .disclosure__mark,
+.disclosure[open] .disclosure__mark {
+  color: var(--ink);
+}
+
+.disclosure__body {
+  padding-bottom: var(--space-24);
+}
+
+/* ---- Figures ---- */
+figure {
+  margin: 0;
+}
+
+/* Label in the margin, caption beside it — a journal figure legend rather
+   than a line of text centred under a picture. */
+.fig {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  gap: var(--space-12);
+  margin-top: var(--space-16);
+}
+
+.fig__label {
+  font-family: var(--serif);
+  font-size: var(--size-caption);
+  font-weight: 600;
+  font-style: normal;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .fig {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+}
+
+.figure-mat {
+  padding: var(--space-24);
+  background: var(--paper-tint);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+
+.figure-mat img {
+  width: 100%;
+  height: auto;
+}
+
+/* ---- Chrome ---- */
+.skip-link {
+  position: absolute;
+  left: var(--space-16);
+  top: -100px;
+  z-index: 100;
+  padding: var(--space-8) var(--space-16);
+  background: var(--paper-raised);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  text-decoration: none;
+  transition: top var(--dur) var(--ease);
+}
+
+.skip-link:focus {
+  top: var(--space-16);
 }
 
 .visually-hidden {
@@ -244,125 +566,73 @@ cite {
   padding: 0;
   margin: -1px;
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
 }
 
-.skip-link {
-  position: absolute;
-  left: var(--space-2);
-  top: -100px;
-  background: var(--color-bg-raised);
-  border: 1px solid var(--color-border-strong);
-  padding: var(--space-1) var(--space-2);
-  z-index: 100;
-  transition: top 0.15s ease;
+/* ---- Between pages ----
+   Native cross-document view transitions: the browser holds the outgoing
+   page while the next one loads and cross-fades between them, so moving
+   from Research to Team is a dissolve rather than a white flash. This is
+   nine lines of CSS and no router — every page is still a plain document
+   request, and a browser without support simply navigates as before.
+
+   The header is given a name of its own, so it is matched between the two
+   pages and stays put while the content under it changes, instead of
+   fading out and back in where it already was. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root) {
+    animation-duration: 0.16s;
+  }
+
+  ::view-transition-new(root) {
+    animation-duration: 0.28s;
+  }
 }
 
-.skip-link:focus {
-  top: var(--space-2);
+/* ---- Arrival ----
+   One animation on the site, and it runs once: the top of the page lifts
+   into place over half a second, a beat apart. Nothing is tied to scroll
+   — a page that re-animates as you move down it is a page you can't read
+   at your own speed. Everything stays where it is in the layout, so this
+   can't shift anything or break a jump to an anchor. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
-section + section {
-  margin-top: var(--space-7);
-}
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 0.55s var(--ease) both;
+  }
 
-/* Full-bleed color-blocked section — the "planes" move borrowed from the
-   Dropbox reference: a solid dark panel to break up the light-on-light
-   rhythm and give one moment of real visual weight per page. */
-.section-ink {
-  background: var(--color-ink);
-  color: var(--color-on-ink);
-}
+  .rise-2 {
+    animation-delay: 0.09s;
+  }
 
-.section-ink h1,
-.section-ink h2,
-.section-ink h3,
-.section-ink h4 {
-  color: var(--color-on-ink);
-}
-
-.section-ink a {
-  color: var(--color-accent-on-ink);
-}
-
-.section-ink a:hover {
-  color: var(--color-on-ink);
-}
-
-.section-ink .eyebrow {
-  color: var(--color-accent-on-ink);
-}
-
-.section-ink p {
-  color: var(--color-on-ink-muted);
-}
-
-/* Big background numeral — Lambda-style numbered section rhythm */
-.big-numeral {
-  font-family: var(--font-mono);
-  font-size: var(--text-numeral);
-  font-weight: 500;
-  line-height: 1;
-  color: var(--color-bg-inset);
-  user-select: none;
-  pointer-events: none;
-}
-
-.section-ink .big-numeral {
-  color: var(--color-ink-raised);
-}
-
-/* Scroll-reveal: progressive enhancement. An early inline script in
-   BaseLayout's <head> adds `js-reveal` to <html> before first paint — only
-   then do .reveal elements start hidden, so a JS failure just means content
-   is visible immediately instead of stuck invisible. A shared
-   IntersectionObserver (BaseLayout, bottom of <body>) adds .is-visible as
-   each element scrolls into view — EXCEPT anything already inside the
-   first viewport on load, which the same script reveals immediately with
-   no animation at all (see the `.reveal--instant` it adds there). Gating
-   above-the-fold content behind an async observer + a slow transition was
-   the actual "click before it's loaded, feels laggy" bug: whatever's
-   visible on arrival should never wait on JS to become interactive-
-   looking. Below-the-fold content keeps a quick reveal on scroll — a
-   third of the previous duration and half the travel distance, so it
-   still reads as a fast native transition, not a marketing-site fade. */
-html.js-reveal .reveal {
-  opacity: 0;
-  transform: translateY(14px);
-  transition:
-    opacity var(--duration-reveal) var(--ease-out),
-    transform var(--duration-reveal) var(--ease-out);
-}
-
-html.js-reveal .reveal.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
-html.js-reveal .reveal.reveal--instant {
-  transition: none;
+  .rise-3 {
+    animation-delay: 0.18s;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html.js-reveal .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
-
-@media (max-width: 640px) {
-  :root {
-    --text-4xl: 2.5rem;
-    --text-3xl: 2.25rem;
-    --text-2xl: 1.75rem;
-    --text-5xl: 3rem;
-    --text-numeral: 5rem;
-  }
-
-  section + section {
-    margin-top: var(--space-6);
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

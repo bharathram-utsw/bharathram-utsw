@@ -1,165 +1,151 @@
 /*
-  Design tokens — Mondal Lab, "dashboard" direction
-  Near-monochrome, hairline-bordered "OS widget" system: black text/borders on
-  white, sharp corners, one restrained signal-red accent reserved for
-  live/interactive moments (links, active nav, badges) rather than a color
-  system. Hard offset shadows (no blur) stand in for elevation.
+  Design tokens — Mondal Lab
+
+  One warm paper surface, one ink, hairline rules, and type doing the
+  structural work. There are no cards, no shadows, and no color system:
+  hierarchy comes from size, weight, italics, and the space between things.
+
+  The palette is a warm neutral ramp (#faf9f5 paper → #1f1e1d ink) rather
+  than a cool grey one — on a page that is almost entirely text, a neutral
+  with a little warmth in it reads as paper instead of as a screen. The
+  The one colour in the type is UT Southwestern's blue (--utsw), on page
+  titles, section headings and the standfirst under a title. The other
+  chromatic values are reserved for diagrams, where they distinguish one
+  line from another and nothing else; none of them is ever used for a
+  link, a button, or a piece of chrome.
 */
 :root {
-  /* ---- Color: surfaces — a soft off-white base so raised panels
-     (--color-bg-raised, pure white) visibly pop instead of the whole page
-     reading as one flat white void ---- */
-  --color-bg: #f2f2f3;
-  --color-bg-raised: #ffffff;
-  --color-bg-inset: #e8e8ea;
-  /* A real, visible hairline for internal dividers (table/list rows inside
-     a panel) — --color-bg-inset is too close to --color-bg to read as a
-     line; this is deliberately darker than both. */
-  --color-line: #cfcfd2;
+  /* ---- Surfaces ---- */
+  --paper: #faf9f5; /* the page */
+  --paper-tint: #f5f4ed; /* a block that needs to sit back from the page */
+  --paper-sunk: #f0eee6; /* figure mats, inputs */
+  --paper-raised: #ffffff; /* the rare element that must read as "on top" */
 
-  /* ---- Color: text ---- */
-  --color-text: #0a0a0a;
-  --color-text-muted: #55555a;
-  --color-text-faint: #8a8a90; /* large text only — not safe for small text */
+  /* ---- Ink ----
+     Four steps, all of them AA-safe on --paper at body size except
+     --ink-faint, which is for large text and hairline-adjacent marks. */
+  --ink: #1f1e1d; /* body text, links */
+  --ink-soft: #3d3d3a; /* long-form secondary prose */
+  --ink-mute: #73726c; /* metadata, captions, eyebrows (~5.1:1 on paper) */
+  --ink-faint: #b0aea5; /* large text and decorative marks only */
 
-  /* ---- Color: accent — UT Southwestern blue (PMS 2945 C ≈ #004c97),
-     reused everywhere a color is needed. Verified by contrast math:
-     ~8.5:1 on --color-bg-raised, ~7.6:1 on --color-bg — clears AA (4.5:1)
-     for normal text with room to spare on both. ---- */
-  --color-accent: #004c97;
-  --color-accent-strong: #003a75;
-  --color-accent-soft: #dce6f0;
+  /* ---- Rules ----
+     Three weights of hairline. Nearly every division on this site is one
+     of these rather than a border around a box. */
+  --rule: #dedcd1; /* between list rows */
+  --rule-mid: #d1cfc5; /* around a figure, between sections */
+  /* The rule that's meant to be seen — under a heading, and set in the
+     same blue as the heading itself, so the two read as one mark instead
+     of a blue line of type sitting on a black bar. */
+  --rule-strong: #004c97;
 
-  /* ---- Color: secondary accent — kept neutral (near-black) so the blue stays singular ---- */
-  --color-accent-2: #0a0a0a;
-  --color-accent-2-strong: #000000;
-  --color-accent-2-soft: #ececec;
+  /* ---- Institutional blue ----
+     UT Southwestern's blue, PMS 2945 C. The one colour in the type: page
+     titles, section headings and the standfirst paragraph under a title.
+     Body text, entry titles in a list and links stay ink, so the blue
+     marks where a section starts rather than becoming a second body
+     colour. 8.7:1 on --paper. --utsw-wash is the same hue at the weight
+     of a highlighter, for selected text. */
+  --utsw: #004c97;
+  --utsw-wash: rgba(0, 76, 151, 0.13);
 
-  /* ---- Color: ink (dark color-blocked sections) — true black ---- */
-  --color-ink: #0a0a0a;
-  --color-ink-raised: #1a1a1a;
-  --color-on-ink: #ffffff;
-  --color-on-ink-muted: #a3a3a3;
-  --color-on-ink-border: #2e2e2e;
-  --color-accent-on-ink: #3b82f6; /* brightened blue, AA-safe (~5.4:1) on --color-ink */
+  /* ---- Signals ----
+     --focus is the only chromatic value that appears in chrome, and only
+     in a focus ring. */
+  --focus: #154c92;
+  --danger: #a8321e;
 
-  /* ---- Color: secondary / chrome ---- */
-  --color-link: var(--color-accent);
-  --color-border: #111111;
-  --color-border-strong: #000000;
-  --color-focus-ring: var(--color-accent);
+  /* ---- Diagram ink ----
+     For the two generated figures (the keyword wheel and the topic
+     network). Deliberately drawn-looking: a soft graphite line, with two
+     muted hues to separate one set of marks from another. */
+  --drawn-line: #4d4c48;
+  --drawn-blue: #557795;
+  --drawn-pale-blue: #cbd9e5;
+  --drawn-orange: #e08057;
+  --drawn-green: #2f6857;
 
-  /* ---- Network motif ---- */
-  --color-graph-node: #0a0a0a;
-  --color-graph-edge: #cccccc;
+  /* ---- Type ----
+     One serif does everything — body, headings, nav, labels. The mono is
+     for dates, counts, and identifiers: things read as data, not prose. */
+  --serif:
+    'Source Serif 4', ui-serif, Georgia, 'Times New Roman', Times, serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
-  /* ---- Typography ---- */
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-display: 'Archivo', var(--font-sans);
-  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', 'Cascadia Code', monospace;
+  --size-h1: 2.5rem;
+  --line-h1: 1.2;
+  --size-h2: 2.125rem;
+  --line-h2: 1.24;
+  --size-h3: 1.75rem;
+  --line-h3: 1.21;
+  --size-h4: 1.5rem;
+  --line-h4: 1.25;
+  --size-h5: 1.25rem;
+  --line-h5: 1.3;
 
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1.0625rem;
-  --text-lg: 1.25rem;
-  --text-xl: 1.75rem;
-  --text-2xl: 2.25rem;
-  --text-3xl: 3rem;
-  --text-4xl: 4.25rem;
-  --text-5xl: 6rem;
-  --text-numeral: 9rem; /* big background numerals, section rhythm */
+  --size-body: 1.125rem;
+  --size-body-sm: 1rem;
+  --size-caption: 0.875rem;
+  --size-caption-sm: 0.75rem;
+  --line-body: 1.5;
+  --line-prose: 1.62;
 
-  --leading-tight: 1.05;
-  --leading-snug: 1.2;
-  --leading-body: 1.65;
+  --size-eyebrow: 0.75rem;
+  --tracking-eyebrow: 0.2em;
 
-  /* ---- Spacing (8px base) ---- */
-  --space-1: 0.5rem;
-  --space-2: 1rem;
-  --space-3: 1.5rem;
-  --space-4: 2rem;
-  --space-5: 3rem;
-  --space-6: 4.5rem;
-  --space-7: 6rem;
-  --space-8: 9rem;
-
-  /* ---- Motion ---- */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --duration-reveal: 0.25s;
-
-  /* ---- Elevation: soft, layered drop shadows — a card lifted off the
-     page rather than a flat offset outline. Two layers each (a tight
-     one for contact/definition, a wider one for actual lift) reads
-     better than a single blur at any one radius. */
-  --shadow-card:
-    0 1px 2px rgba(0, 0, 0, 0.04),
-    0 6px 16px rgba(0, 0, 0, 0.08);
-  --shadow-card-hover:
-    0 2px 4px rgba(0, 0, 0, 0.06),
-    0 12px 28px rgba(0, 0, 0, 0.14);
+  /* ---- Space ---- */
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-56: 56px;
+  --space-64: 64px;
+  --space-80: 80px;
+  --space-96: 96px;
 
   /* ---- Layout ---- */
-  --content-width: 1520px;
-  --prose-width: 68ch;
-  --radius: 0px;
-  --radius-lg: 0px;
-  --taskbar-height: 2.75rem;
-  --header-height: 3.75rem;
+  --page-margin: var(--space-32);
+  --width-page: 1180px; /* the outer bound of any page */
+  --width-wide: 1120px; /* index lists, figures */
+  --width-column: 740px; /* the reading measure */
+  --bar-height: 60px;
+
+  /* ---- Shape ----
+     Effectively square. 2px takes the mechanical edge off a corner
+     without making anything look like a button. */
+  --radius: 2px;
+
+  /* ---- Motion ---- */
+  --ease: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --dur: 0.15s;
 }
 
-/* ---- "Night vision" — a full color inversion, not just a dark-mode
-   restyle: white/black swap, and the signal accent swaps blue for red
-   (a literal night-vision-goggles read on the OS-dashboard identity).
-   Toggled via [data-theme="night"] on <html> — see SiteFooter.astro.
+@media (max-width: 900px) {
+  :root {
+    --page-margin: var(--space-24);
+    --size-h1: 2.375rem;
+    --size-h2: 2rem;
+    --size-h3: 1.625rem;
+    --size-h4: 1.4375rem;
+    --size-body: 1.0625rem;
+    --bar-height: auto;
+  }
+}
 
-   Deliberately not true black/white: a pure #000 page with pure #fff text
-   is harsher than it needs to be (halation around light text, and no
-   headroom for a surface to visibly "raise" above the page). Following
-   Material Design's dark-theme guidance — dark grey baseline instead of
-   true black, ~91% white instead of 100% for body text, elevated surfaces
-   get lighter rather than shadow-darker — reads calmer at the same
-   information density. ---- */
-:root[data-theme='night'] {
-  --color-bg: #121212;
-  --color-bg-raised: #1e1e1e;
-  --color-bg-inset: #171717;
-  --color-line: #333333;
-
-  --color-text: #e8e8ea;
-  --color-text-muted: #9c9ca2;
-  --color-text-faint: #717176;
-
-  --color-accent: #ff6b6b;
-  --color-accent-strong: #ff9494;
-  --color-accent-soft: #3a1c1c;
-
-  --color-accent-2: #e8e8ea;
-  --color-accent-2-strong: #ffffff;
-  --color-accent-2-soft: #262626;
-
-  --color-ink: #e8e8ea;
-  --color-ink-raised: #d6d6d8;
-  --color-on-ink: #121212;
-  --color-on-ink-muted: #4a4a4a;
-  --color-on-ink-border: #c4c4c6;
-  --color-accent-on-ink: #ab2f2f;
-
-  --color-border: #e8e8ea;
-  --color-border-strong: #ffffff;
-
-  --color-graph-node: #e8e8ea;
-  --color-graph-edge: #444444;
-
-  /* A dark shadow barely reads against a page this dark already — raised
-     surfaces are already lighter than the page (elevation-by-tint, the
-     Material dark-theme convention), so the shadow's job here is just a
-     faint light-side separation, not a dark cast. */
-  --shadow-card:
-    0 1px 2px rgba(255, 255, 255, 0.03),
-    0 6px 16px rgba(255, 255, 255, 0.05);
-  --shadow-card-hover:
-    0 2px 4px rgba(255, 255, 255, 0.05),
-    0 12px 28px rgba(255, 255, 255, 0.09);
-
-  color-scheme: dark;
+@media (max-width: 600px) {
+  :root {
+    --page-margin: var(--space-16);
+    --size-h1: 2.125rem;
+    --size-h2: 1.75rem;
+    --size-h3: 1.5rem;
+    --size-h4: 1.375rem;
+    --size-body-sm: 0.9375rem;
+  }
 }

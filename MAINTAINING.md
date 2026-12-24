@@ -8,33 +8,38 @@ short, hand-written copy directly in a page.
 
 ## Add a research program
 
-Unlike everything else in this guide, the two program cards on the Research page aren't a
-content collection — they're a `processes` array written directly into the page, since
-there are only ever a couple of these and each one needs a specific hand-picked diagram.
+Unlike everything else in this guide, the research programs aren't a content collection —
+they're a plain array in a TypeScript file, since there are only ever a couple of these
+and each one needs a specific hand-picked diagram.
 
-**File:** `src/pages/research.astro`
+**File:** `src/data/research.ts`
 
-```js
+```ts
 {
+  slug: 'your-program-slug',          // used as the section's #anchor
   title: 'Your Research Theme Title',
-  glyphSeed: 2, // one higher than the last entry in the array
-  body: 'One paragraph describing the program. This is the only text shown — there is no separate short/expanded split.',
+  precis: 'One line summarising the program.',
+  body: 'One paragraph describing the program. This is the only body text shown.',
   image: '/images/your-diagram.png',
   imageAlt: 'Plain-language description of what the diagram shows',
+  caption: 'One line printed under the diagram.',
 }
 ```
 
-Add a new object to the `processes` array near the top of the file. `glyphSeed` just
-needs to be a number nothing else in the array is already using — it seeds
-`ThemeGlyph.astro`'s small decorative mark next to the title. Drop the diagram file into
+Add a new object to the `researchPrograms` array. Drop the diagram file into
 `public/images/` first (see [Images](#images), below) before referencing it.
 
-The lede paragraph under the "Research" heading ("Two convergent research programs...")
-is also plain text in this same file, just above the `processes` array.
+`imageAlt` is read aloud by a screen reader and `caption` is printed under the figure as
+its legend — they do different jobs, so write both rather than repeating one in the other.
 
 ### What updates automatically
 
-Nothing — this is the one section where every change is a direct edit to the page.
+- **Research page**: the new program is ruled off, numbered in the margin ("03 / 03",
+  and the ones above it renumber themselves), and laid out like the others — nothing
+  else to edit.
+- **The figure legend**: numbered in sequence (`Fig. 3`) from the program's position in
+  the array. The diagram is sized to the reading column and capped in height, so a tall
+  or wide original both land at a readable size without being re-exported.
 
 ## Add a team member
 
@@ -60,21 +65,24 @@ A couple of paragraphs about their background and current work — see
 | `name`               | yes      |                                                                                           |
 | `role`               | yes      | Shown right under the name, e.g. `"Postdoctoral Fellow"`                                |
 | `order`              | yes      | Lower numbers appear first in the roster. The PI should stay at `0`.                     |
-| `isPI`               | yes      | `true` for exactly one person — gives them the bigger, featured card at the top          |
+| `isPI`               | yes      | `true` for exactly one person — gives them the larger, featured entry at the top          |
 | `bioShort`           | no       | One sentence — shown **only** in the Home page's Principal Investigator box, not on the Team page itself |
-| `email`              | no       | Rendered as a `mailto:` link on their card                                              |
+| `email`              | no       | Rendered as a `mailto:` link under their bio                                              |
 | `photo`              | no       | Defined in the schema but not yet wired to a component — ask before relying on it        |
 
-Leave the Markdown body empty and the card shows "Bio coming soon." instead — that's how
+Leave the Markdown body empty and the entry shows "Bio coming soon." instead — that's how
 a new hire gets added on day one, bio to follow later.
 
 ### What updates automatically
 
-- **Team page**: new card appears in the roster, ordered by `order`.
-- **Home page's Principal Investigator box**: only changes if you add or move the
-  `isPI: true` entry.
-- **Avatar**: `Avatar.astro` generates a deterministic geometric icon from the person's
-  `name` — no photo upload required.
+- **Team page**: the new entry appears in its group, ordered by `order`. Anyone whose
+  `role` contains "Postdoctoral" lands under *Postdoctoral research*; everyone else who
+  isn't the PI lands under *Lab administration*.
+- **The PI's entry**: set `isPI: true` to move someone to the top of the page, set larger
+  and ahead of the groups.
+- **Photos are optional.** Set `photo` to a path under `public/images/` and the entry
+  grows a square portrait, desaturated until hovered. Leave it out and the entry is set
+  as type alone — there is no generated placeholder avatar.
 
 ## Add a publication
 
@@ -108,13 +116,31 @@ whole file.
 | `featured`                                                            | no       | Boolean, default `false`                                                                    |
 | `keywords`                                                            | **yes, in practice** | Drives the topic network graph on the Publications page — see below                |
 | `citations`                                                           | no       | From Google Scholar; powers the "Most cited" sort                                            |
-| `summary`                                                             | no, but recommended | A short *original* summary in plain language — see below                            |
+| `abstract`                                                            | no, but recommended | The published abstract, verbatim from PubMed — see below                    |
+| `abstractCopyright`, `pmid`                                           | no       | Filled in alongside `abstract` by the fetch below                                            |
+| `summary`                                                             | no       | A short original summary in plain language; shown only when there is no `abstract`           |
 | `image`, `imageAlt`                                                   | no       | A real figure from the paper — see [Images](#images); most entries don't have one yet        |
 
-**`summary` must not be the published abstract copied verbatim** — that text is the
-publisher's copyrighted material. Write a couple of original sentences describing what
-the paper found, and let `doi`/`url` be where a reader goes for the real abstract and
-figures.
+**Getting the abstract.** It is fetched from PubMed rather than typed. The script that
+did the original 21 lives at `scripts/fetch-abstracts.py`:
+
+```bash
+python3 scripts/fetch-abstracts.py            # fills in any entry with no abstract yet
+python3 scripts/fetch-abstracts.py --force    # re-fetches every entry
+```
+
+It matches each paper on its DOI (falling back to an exact-title search), writes
+`abstract`, `pmid` and the publisher's `abstractCopyright` line, and leaves everything
+else in the file untouched. Paragraph breaks are `\n\n`; a structured abstract keeps its
+`Background:` / `Methods:` labels, which the page sets as italic run-in headings.
+
+**On reproducing abstracts.** These are the lab's own papers, and the site shows each
+abstract under the citation it belongs to with a link to the publisher — the ordinary
+practice for a lab publication list. Where PubMed records a publisher copyright line it
+is stored in `abstractCopyright` with the text it applies to. Roughly half the list
+(eLife, PLOS, Frontiers, Scientific Reports, mSystems) is open-access under CC-BY; the
+rest is publisher-copyrighted, so if a publisher ever objects, clear that entry's
+`abstract` and the page falls back to the lab-written `summary` on its own.
 
 **`keywords` is what drives the topic network graph** on the Publications page. Reuse
 existing keyword strings where the paper is genuinely about the same topic (`"Retina"`,
@@ -125,13 +151,19 @@ Skim a few existing entries' `keywords` arrays before adding new tags.
 
 ### What updates automatically
 
-- **Publications page**: the new card appears in the masonry grid, sorted into place by
-  year/citations.
+- **Publications page**: the new entry appears in the list, sorted into place by
+  year/citations, with its year in the left margin. The row shows the citation — title,
+  authors, journal — and a `+`; `summary`, `keywords`, the DOI link, the citation count
+  and the figure (if `image` is set) are what open underneath it. "Open all" at the top
+  of the list opens every row at once.
 - **Publications page topic network**: recomputed from every publication's `keywords` on
   every build — a new paper's keywords shift which topics appear, how big their nodes
   are, and which topics connect, automatically.
-- **Home page "Recent Publications" carousel**: shows the most recent papers; a new
-  publication with a later year appears there automatically.
+- **The Home page plate**: `HeatmapPlate.astro` is seeded from the keyword counts across
+  every publication, so adding a paper quietly changes the pattern. It's decoration, not
+  a readout — nothing to check. It drifts on a loop that repeats every 26 seconds with no
+  visible seam, pauses while scrolled out of view or in a background tab, and sits still
+  for anyone who has asked their system for reduced motion.
 
 ## Add a news post
 
@@ -142,7 +174,7 @@ Skim a few existing entries' `keywords` arrays before adding new tags.
 ---
 title: "New R01 grant funded"
 date: 2026-09-10
-excerpt: "One-sentence summary, 240 characters max — shown on the card."
+excerpt: "One-sentence summary, 240 characters max — shown under the headline."
 tags: ["Funding"]
 type: "post"
 ---
@@ -151,7 +183,7 @@ Full post body in Markdown goes here.
 ```
 
 Press coverage of the lab uses the same collection with `type: "press"` and skips the
-body — the card links straight out to the outlet instead of an internal page:
+body — the headline links straight out to the outlet instead of an internal page:
 
 ```markdown
 ---
@@ -169,19 +201,18 @@ externalUrl: "https://www.utsouthwestern.edu/..."
 | `title`, `date`      | yes      |                                                                           |
 | `excerpt`            | yes      | 240 characters max                                                       |
 | `type`               | no       | `"post"` (default, lab-written) or `"press"` (external coverage)         |
-| `externalUrl`, `sourceName` | required when `type: "press"` | Where the card links out to  |
-| `tags`               | no       | Array of short labels shown on the card                                 |
+| `externalUrl`, `sourceName` | required when `type: "press"` | Where the headline links out to  |
+| `tags`               | no       | Array of short labels, printed under the excerpt                                 |
 | `relatedPublication` | no       | Must match an existing publication `id`                                 |
 | `placeholder`        | no       | For bootstrap/seed content that should stay easy to find-and-replace     |
 | `draft`              | no       | Set `true` to write a post without publishing it yet                    |
 
 ### What updates automatically
 
-- **News & Gallery page, News tab**: lists every non-draft post, newest first, alongside
-  a chronological "Archive" list in the sidebar linking straight to each one.
-- **Home page "Updates" box**: shows the 3 most recent non-draft posts. Nothing is ever
-  deleted — older posts just drop out of this short preview and stay on the full News
-  list and in the Archive sidebar.
+- **News page, Writing tab**: lists every non-draft post, newest first, with its date in
+  the left margin. The count opposite the tabs follows along.
+- **Nothing is ever dropped**: the feed is the whole archive, so an old post stays
+  reachable at its own URL and in the list.
 
 ## Add a gallery photo
 

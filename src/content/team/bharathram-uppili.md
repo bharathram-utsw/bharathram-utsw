@@ -5,7 +5,7 @@ order: 2
 isPI: false
 ---
 
-**Computational Biology** — Ph.D., Academy of Scientific and Innovative Research / CSIR–Institute of Genomics and Integrative Biology (2025)
+**Computational Biology** — Ph.D., Academy of Scientific and Innovative Research / CSIR–Institute of Genomics and Integrative Biology (2025)<br />
 **Bioinformatics** — B.Tech, SASTRA University (2016)
 
 Bharathram completed his Ph.D. under the mentorship of Dr. Mohammed Faruq at CSIR-IGIB, where he designed and built STRIDE-DB, a public database cataloging short tandem repeat instability across global and Indian populations, and used it to identify disease-associated repeat loci in neurodegenerative disorders. He also contributed to GenomeIndia, managing end-to-end variant calling and quality control for over 2,500 genomes, and worked on rare-disease exome genomics and SARS-CoV-2 genomic surveillance in Indian cohorts.

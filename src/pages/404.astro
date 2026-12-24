@@ -1,26 +1,37 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import NetworkDivider from '../components/NetworkDivider.astro';
 import { withBase } from '../lib/url';
 ---
 
 <BaseLayout title="Page not found">
-  <div class="container not-found">
-    <p class="eyebrow">404</p>
-    <h1>Page not found</h1>
-    <p class="prose">The page you're looking for doesn't exist, or may have moved.</p>
-    <NetworkDivider class="not-found__divider" />
-    <a class="mono" href={withBase('/')}>← Back to Home</a>
+  <div class="page page-body">
+    <div class="column notfound rise">
+      <p class="eyebrow">404</p>
+      <h1>Page not found</h1>
+      <p class="lede">This page doesn't exist, or it has moved.</p>
+      <p class="notfound__back">
+        <a class="more-link" href={withBase('/')}>← Back to the lab</a>
+      </p>
+    </div>
   </div>
 </BaseLayout>
 
 <style>
-  .not-found {
-    padding-block: var(--space-7);
-    max-width: var(--prose-width);
+  .notfound {
+    padding-block: var(--space-48);
   }
 
-  .not-found__divider {
-    max-width: 20rem;
+  .notfound h1 {
+    margin-top: var(--space-12);
+  }
+
+  .notfound .lede {
+    margin-top: var(--space-24);
+  }
+
+  .notfound__back {
+    margin-top: var(--space-32);
+    padding-top: var(--space-20);
+    border-top: 1px solid var(--rule-mid);
   }
 </style>

@@ -22,3 +22,9 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# local agent/tool config and session logs
+.claude/
+
+# stray R session history
+.Rhistory

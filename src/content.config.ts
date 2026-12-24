@@ -20,10 +20,18 @@ const publications = defineCollection({
     url: z.string().url().optional(),
     type: z.enum(['journal-article', 'review', 'book-chapter']).default('journal-article'),
     featured: z.boolean().default(false),
-    // A short original summary in plain language — not the published
-    // abstract verbatim (that's the publisher's copyrighted text; the DOI
-    // link is where a reader gets the real abstract and figures).
+    // A short original summary in plain language, written by the lab. Kept
+    // as the fallback for an entry with no `abstract` yet.
     summary: z.string().optional(),
+    // The published abstract, verbatim from PubMed (see MAINTAINING.md for
+    // the fetch). Paragraph breaks are "\n\n"; a structured abstract keeps
+    // its "Background:"/"Methods:" labels. This is what the entry shows
+    // when it is opened.
+    abstract: z.string().optional(),
+    // The publisher's copyright line as PubMed records it, when there is
+    // one — kept with the text it applies to rather than inferred later.
+    abstractCopyright: z.string().optional(),
+    pmid: z.string().optional(),
     // Real subject-matter tags, drawn from a controlled vocabulary shared
     // across entries so overlapping keywords form a meaningful graph — used
     // to drive the Home page's keyword-network hero.

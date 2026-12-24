@@ -7,11 +7,16 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description?: string;
+  // Home only: the page is built to hold to a single screen, so its
+  // content centres itself in whatever height is left between the header
+  // and the footer band instead of sitting at the top with paper below.
+  oneScreen?: boolean;
 }
 
 const {
   title,
   description = 'Mondal Lab uses computational biology — genomics, epigenomics, metabolism, and network analysis — to discover mechanisms that maintain healthy vision and identify the earliest molecular patterns linked with blindness.',
+  oneScreen = false,
 } = Astro.props;
 
 const pageTitle = title === 'Mondal Lab' ? title : `${title} · Mondal Lab`;
@@ -36,54 +41,40 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta name="twitter:card" content="summary_large_image" />
 
     <meta name="generator" content={Astro.generator} />
-
-    <script is:inline>
-      document.documentElement.classList.add('js-reveal');
-      try {
-        if (localStorage.getItem('theme') === 'night') {
-          document.documentElement.dataset.theme = 'night';
-        }
-      } catch (e) {
-        /* localStorage unavailable (private browsing, etc.) — default theme stands */
-      }
-    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <SiteHeader />
-    <main id="main">
+    <main id="main" class:list={[oneScreen && 'main--one-screen']}>
       <slot />
     </main>
     <SiteFooter />
 
     <script>
-      // Anything already inside the first viewport on load shows up
-      // immediately, no fade, no wait — gating above-the-fold content
-      // behind an async observer + a transition was the actual "click
-      // before it's loaded" lag: content the user can see and act on the
-      // instant the page arrives has no business waiting on JS to look
-      // finished. Only genuinely below-the-fold content gets the
-      // scroll-triggered reveal.
-      const io = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              io.unobserve(entry.target);
-            }
-          }
-        },
-        { threshold: 0.15, rootMargin: '0px 0px -60px 0px' },
-      );
-
-      const vh = window.innerHeight;
-      document.querySelectorAll<HTMLElement>('.reveal').forEach((el) => {
-        if (el.getBoundingClientRect().top < vh) {
-          el.classList.add('reveal--instant', 'is-visible');
-        } else {
-          io.observe(el);
-        }
-      });
+      // The footer is a dark slab; while it's on screen the html background
+      // matches it so overscrolling past the bottom reveals more of the
+      // footer instead of a band of paper. Purely cosmetic — if this never
+      // runs, the page is simply light all the way down.
+      //
+      // Only on a page long enough to scroll. On a short page (Home) the
+      // slab is pinned to the bottom edge and so permanently in view; dyeing
+      // the html background there would make overscrolling at the *top*
+      // reveal black above the header.
+      const foot = document.getElementById('site-foot');
+      if (foot && typeof IntersectionObserver !== 'undefined') {
+        const scrollable = () =>
+          document.documentElement.scrollHeight > window.innerHeight + 40;
+        const io = new IntersectionObserver(
+          ([entry]) => {
+            document.documentElement.classList.toggle(
+              'at-foot',
+              entry.isIntersecting && scrollable(),
+            );
+          },
+          { threshold: 0.4 },
+        );
+        io.observe(foot);
+      }
     </script>
   </body>
 </html>

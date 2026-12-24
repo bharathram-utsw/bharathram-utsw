@@ -1,4 +1,10 @@
 ---
+// One entry in the record, built like the reference article's evidence
+// list: the citation is always visible, and everything behind it — the
+// plain-language summary, the paper's own figure, the link, the topics —
+// opens on a click. Twenty-one papers each showing their full apparatus
+// make a wall; twenty-one citations with a + beside them make a list you
+// can read down.
 import type { CollectionEntry } from 'astro:content';
 import { withBase } from '../lib/url';
 
@@ -10,16 +16,31 @@ interface Props {
 const { id, publication: pub } = Astro.props;
 const link = pub.doi ?? pub.url;
 
-const metaParts: string[] = [];
-if (pub.volume) {
-  metaParts.push(pub.issue ? `${pub.volume}(${pub.issue})` : pub.volume);
-}
-if (pub.pages) metaParts.push(pub.pages);
-if (pub.articleNumber) metaParts.push(`Art. ${pub.articleNumber}`);
+// The published abstract when there is one, the lab's own plain-language
+// summary when there isn't. PubMed gives a structured abstract as labelled
+// sections split by a blank line.
+const abstractParas = (pub.abstract ?? pub.summary ?? '')
+  .split('\n\n')
+  .map((p) => p.trim())
+  .filter(Boolean)
+  .map((para) => {
+    // "Background: In the retina…" — a labelled section of a structured
+    // abstract. Only treat a short leading phrase as a label, so a normal
+    // sentence with a colon in it is left alone.
+    const match = para.match(/^([A-Z][A-Za-z /&-]{2,28}):\s+(.+)$/s);
+    return match ? { label: match[1], text: match[2] } : { label: null, text: para };
+  });
+
+// Volume(issue):pages — assembled the way a reference list would set it,
+// rather than as separate labelled fields.
+const locator: string[] = [];
+if (pub.volume) locator.push(pub.issue ? `${pub.volume}(${pub.issue})` : pub.volume);
+if (pub.pages) locator.push(pub.pages);
+if (pub.articleNumber) locator.push(`Art. ${pub.articleNumber}`);
 ---
 
-<article
-  class="pub-card"
+<details
+  class="disclosure pub"
   data-pub-card
   data-pub-id={id}
   data-keywords={pub.keywords.join('|')}
@@ -28,214 +49,259 @@ if (pub.articleNumber) metaParts.push(`Art. ${pub.articleNumber}`);
   itemscope
   itemtype="https://schema.org/ScholarlyArticle"
 >
-  {
-    pub.image && (
-      <a class="pub-card__figure" href={link} target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
-        <img src={withBase(pub.image)} alt={pub.imageAlt ?? ''} loading="lazy" />
-      </a>
-    )
-  }
-
-  <div class="pub-card__body">
-    <p class="mono pub-card__rail">
-      <span class="pub-card__year">{pub.year}</span>
-      {pub.featured && <span class="pub-card__badge">Featured</span>}
-      {pub.citations !== undefined && <span class="pub-card__citations">{pub.citations} citations</span>}
+  <summary>
+    <p class="mono disclosure__index pub__year">
+      {pub.year}
+      {pub.featured && <span class="pub__featured">Featured</span>}
     </p>
 
-    <p class="pub-card__title" itemprop="name">
-      {link ? (
-        <a href={link} target="_blank" rel="noopener noreferrer">
-          {pub.title}
-        </a>
-      ) : (
-        pub.title
-      )}
-    </p>
+    <div class="pub__head">
+      <h3 class="pub__title" itemprop="name">{pub.title}</h3>
 
-    <p class="pub-card__authors">
-      {pub.authors.map((author, i) => (
-        <>
-          {i > 0 && ', '}
-          {author === pub.piHighlight ? <strong>{author}</strong> : author}
-        </>
-      ))}
-    </p>
-
-    <p class="mono pub-card__meta">
-      <cite itemprop="isPartOf">{pub.journal}</cite>
-      {pub.month && `, ${pub.month} ${pub.year}`}
-      {!pub.month && `, ${pub.year}`}
-      {metaParts.length > 0 && `, ${metaParts.join(':')}`}
-    </p>
-
-    {pub.summary && (
-      <p class="pub-card__summary" itemprop="description">
-        {pub.summary}
+      <p class="pub__authors">
+        {
+          pub.authors.map((author, i) => (
+            <>
+              {i > 0 && ', '}
+              {author === pub.piHighlight ? <strong>{author}</strong> : author}
+            </>
+          ))
+        }
       </p>
-    )}
 
-    {link && (
-      <a class="mono pub-card__link" href={link} target="_blank" rel="noopener noreferrer">
-        Read the paper →
-      </a>
-    )}
+      <p class="pub__source">
+        <cite itemprop="isPartOf">{pub.journal}</cite>
+        {pub.month ? ` ${pub.month} ${pub.year}` : ` ${pub.year}`}
+        {locator.length > 0 && `, ${locator.join(':')}`}
+      </p>
+    </div>
 
-    {pub.keywords.length > 0 && (
-      <ul class="pub-card__tags">
-        {pub.keywords.map((kw) => (
-          <li class="mono" data-keyword-tag={kw}>{kw}</li>
-        ))}
-      </ul>
-    )}
+    <span class="disclosure__mark" aria-hidden="true"></span>
+  </summary>
+
+  <div class="disclosure__body pub__body">
+    <div class="pub__detail">
+      {
+        abstractParas.length > 0 && (
+          <div class="pub__abstract" itemprop="description">
+            {abstractParas.map((para) => (
+              <p>
+                {para.label && <b class="pub__abstract-label">{para.label}</b>}
+                {para.text}
+              </p>
+            ))}
+          </div>
+        )
+      }
+
+      <p class="pub__foot">
+        {
+          link && (
+            <a class="mono pub__doi" href={link} target="_blank" rel="noopener noreferrer">
+              Read the paper →
+            </a>
+          )
+        }
+        {
+          pub.citations !== undefined && (
+            <span class="mono pub__citations">{pub.citations} citations</span>
+          )
+        }
+      </p>
+
+      {
+        pub.keywords.length > 0 && (
+          <p class="pub__keywords">
+            {pub.keywords.map((kw, i) => (
+              <>
+                {i > 0 && <span aria-hidden="true"> · </span>}
+                <span data-keyword-tag={kw}>{kw}</span>
+              </>
+            ))}
+          </p>
+        )
+      }
+    </div>
+
+    {
+      pub.image && (
+        <figure class="pub__figure">
+          <a href={link} target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+            <img src={withBase(pub.image)} alt={pub.imageAlt ?? ''} loading="lazy" />
+          </a>
+        </figure>
+      )
+    }
   </div>
-</article>
+</details>
 
 <style>
-  .pub-card {
-    display: block;
-    break-inside: avoid;
-    background: var(--color-bg-raised);
-    box-shadow: var(--shadow-card);
-    transition: box-shadow 0.15s var(--ease-out);
-  }
-
-  .pub-card:hover {
-    box-shadow: var(--shadow-card-hover);
-  }
-
-  .pub-card--flash {
-    box-shadow:
-      inset 0 0 0 1px var(--color-accent),
-      var(--shadow-card-hover);
-  }
-
-  /* A selected topic drops non-matching papers out of the masonry
-     entirely (display: none, not a dim) — the remaining cards reflow to
-     fill the gap, so the filtered view reads as "these are the papers
-     on this topic," not "everything, with some grayed out." */
-  .pub-card[data-dimmed='true'] {
+  /* A selected topic drops non-matching papers out of the list entirely,
+     so the filtered view reads as "these are the papers on this topic",
+     not "everything, with some greyed out". */
+  .pub[data-dimmed='true'] {
     display: none;
   }
 
-  .pub-card__figure {
-    display: block;
-    padding: var(--space-2);
-    border-bottom: 1px solid var(--color-border);
-    background: var(--color-bg-inset);
+  /* Wider than the shared disclosure rail — a four-digit year in mono
+     needs the room, and the summary and body align on the same edge. */
+  .pub > summary {
+    grid-template-columns: 4.5rem minmax(0, 1fr) 1.5rem;
   }
 
-  .pub-card__figure img {
+  .pub__year {
+    letter-spacing: 0;
+  }
+
+  .pub__featured {
     display: block;
+    margin-top: var(--space-6);
+    font-style: italic;
+    font-family: var(--serif);
+    color: var(--ink-faint);
+  }
+
+  /* The paper's title is the one thing a reader scans this page for, so it
+     takes the institutional blue and the authors and journal under it stay
+     ink — the colour picks the title out of the block rather than tinting
+     the whole entry. */
+  .pub__title {
+    font-size: var(--size-body-sm);
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--utsw);
+  }
+
+  .pub__authors {
+    margin-top: var(--space-8);
+    font-size: var(--size-caption);
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+
+  .pub__source {
+    margin-top: var(--space-4);
+    font-size: var(--size-caption);
+    color: var(--ink-mute);
+  }
+
+  /* The opened half lines up under the title rather than under the year. */
+  .pub__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 19rem;
+    gap: var(--space-24);
+    align-items: start;
+    margin-left: calc(4.5rem + var(--space-16));
+    margin-right: calc(1.5rem + var(--space-16));
+  }
+
+  /* The abstract is the long text on this page, so it gets the reading
+     treatment: body-small on a prose leading, held to a measure, with the
+     section labels of a structured abstract set apart from the sentence
+     that follows them. */
+  .pub__abstract {
+    font-size: var(--size-body-sm);
+    line-height: var(--line-prose);
+    color: var(--ink-soft);
+    max-width: 68ch;
+    text-wrap: pretty;
+  }
+
+  .pub__abstract p + p {
+    margin-top: var(--space-12);
+  }
+
+  .pub__abstract-label {
+    font-weight: 400;
+    font-style: italic;
+    color: var(--ink-mute);
+  }
+
+  .pub__abstract-label::after {
+    content: ' — ';
+    font-style: normal;
+  }
+
+  .pub__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-16);
+    margin-top: var(--space-12);
+  }
+
+  .pub__foot:empty {
+    display: none;
+  }
+
+  .pub__doi,
+  .pub__citations {
+    font-size: var(--size-caption-sm);
+    color: var(--ink-mute);
+  }
+
+  .pub__doi {
+    text-decoration-color: transparent;
+  }
+
+  .pub__doi:hover {
+    color: var(--ink);
+    text-decoration-color: var(--rule-mid);
+  }
+
+  .pub__keywords {
+    margin-top: var(--space-8);
+    font-size: var(--size-caption-sm);
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--ink-faint);
+  }
+
+  /* A plate, matted and hairline-framed — and in its own colours. At this
+     size it is a readable panel from the paper rather than a thumbnail,
+     and a desaturated scientific figure is a figure with its key removed. */
+  .pub__figure a {
+    display: block;
+    padding: var(--space-8);
+    background: var(--paper-raised);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    transition: border-color var(--dur) var(--ease);
+  }
+
+  .pub__figure img {
     width: 100%;
     height: auto;
-    filter: grayscale(1);
-    transition: filter 0.3s var(--ease-out);
   }
 
-  .pub-card:hover .pub-card__figure img,
-  .pub-card:focus-within .pub-card__figure img {
-    filter: grayscale(0);
+  .pub:hover .pub__figure a,
+  .pub:focus-within .pub__figure a {
+    border-color: var(--rule-mid);
   }
 
-  .pub-card__body {
-    padding: var(--space-3);
+  @media (max-width: 860px) {
+    .pub__body {
+      grid-template-columns: minmax(0, 1fr);
+      margin-right: 0;
+    }
+
+    .pub__figure {
+      max-width: 22rem;
+    }
   }
 
-  .pub-card__rail {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.6em;
-    margin-bottom: var(--space-2);
-  }
+  @media (max-width: 600px) {
+    .pub > summary {
+      grid-template-columns: 3.25rem minmax(0, 1fr) 1.25rem;
+      gap: var(--space-12);
+    }
 
-  .pub-card__year {
-    /* --color-text-faint is documented as large-text-only — this is
-       small text, so --color-text-muted (the AA-safe-at-any-size
-       token) is the correct one here, not the lighter faint variant. */
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
-  }
+    .pub__featured {
+      font-size: var(--size-caption-sm);
+    }
 
-  .pub-card__citations {
-    font-size: var(--text-xs);
-    color: var(--color-text-muted);
-  }
-
-  .pub-card__badge {
-    display: inline-block;
-    width: fit-content;
-    font-size: var(--text-xs);
-    font-family: var(--font-mono);
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-    color: var(--color-accent);
-    border: 1px solid var(--color-accent);
-    padding: 0.1em 0.5em;
-  }
-
-  .pub-card__title {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: var(--text-lg);
-    line-height: var(--leading-snug);
-    margin-bottom: 0.5em;
-  }
-
-  .pub-card__title a {
-    color: var(--color-text);
-    text-decoration: none;
-  }
-
-  .pub-card__title a:hover {
-    color: var(--color-accent);
-    text-decoration: underline;
-  }
-
-  .pub-card__authors {
-    font-family: var(--font-sans);
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
-    margin-bottom: var(--space-2);
-  }
-
-  .pub-card__meta {
-    font-size: var(--text-xs);
-    color: var(--color-text-muted);
-    margin-bottom: var(--space-2);
-  }
-
-  .pub-card__summary {
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
-    line-height: var(--leading-body);
-    margin-bottom: var(--space-2);
-  }
-
-  .pub-card__link {
-    display: inline-block;
-    font-size: var(--text-xs);
-    color: var(--color-accent);
-    text-decoration: none;
-    margin-bottom: var(--space-2);
-  }
-
-  .pub-card__link:hover {
-    text-decoration: underline;
-  }
-
-  .pub-card__tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4em;
-    padding-top: var(--space-1);
-  }
-
-  .pub-card__tags li {
-    font-size: 0.7rem;
-    color: var(--color-text-muted);
-    border: 1px solid var(--color-border);
-    padding: 0.15em 0.55em;
+    .pub__body {
+      margin-left: 0;
+    }
   }
 </style>

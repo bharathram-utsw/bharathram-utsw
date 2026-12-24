@@ -1,10 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import SectionHeading from '../components/SectionHeading.astro';
 import PublicationNetwork from '../components/PublicationNetwork.astro';
 import PublicationCard from '../components/PublicationCard.astro';
-import NetworkDivider from '../components/NetworkDivider.astro';
 
 const publications = (await getCollection('publications')).sort((a, b) => b.data.year - a.data.year);
 const resources = (await getCollection('resources')).sort((a, b) => a.data.order - b.data.order);
@@ -14,181 +12,206 @@ const resources = (await getCollection('resources')).sort((a, b) => a.data.order
   title="Publications"
   description="Publications by Anupam Mondal, Ph.D. — from retinal disease and epigenetics to microbial and comparative genomics, the full record from Google Scholar."
 >
-  <div class="container publications-page">
-    <SectionHeading level="h1">Publications</SectionHeading>
+  <div class="page page-body">
+    <header class="column pubs__head rise">
+      <h1>Publications</h1>
+    </header>
 
-    <div class="publications-page__section reveal">
+    <figure class="pubs__figure rise rise-2">
       <PublicationNetwork />
-    </div>
+      <figcaption class="fig">
+        <b class="fig__label">Fig. 1</b>
+        <span class="caption">
+          Topics across the {publications.length} papers. Each circle is a subject keyword, sized by
+          how often it appears and joined to the keywords it shares a paper with. Select one to
+          filter the list below to those papers, or drag one to rearrange the graph.
+        </span>
+      </figcaption>
+    </figure>
 
-    <div class="publications-page__controls">
-      <span class="mono publications-page__count" id="pub-count">{publications.length} shown</span>
-      <div class="publications-page__sort" role="group" aria-label="Sort publications">
-        <button type="button" class="mono" data-sort="year" data-active="true">Newest</button>
-        <button type="button" class="mono" data-sort="citations">Most cited</button>
+    <section class="pubs__list-section">
+      <div class="section-head pubs__controls">
+        <p class="eyebrow pubs__count" id="pub-count">{publications.length} papers</p>
+        <div class="pubs__controls-right">
+          <div class="pubs__sort" role="group" aria-label="Sort publications">
+            <button type="button" data-sort="year" data-active="true">Newest</button>
+            <span class="pubs__sort-sep" aria-hidden="true">·</span>
+            <button type="button" data-sort="citations">Most cited</button>
+          </div>
+          <button class="mono pubs__open-all" type="button" id="pub-open-all" aria-pressed="false">
+            Open all
+          </button>
+        </div>
       </div>
-    </div>
 
-    <div class="publications-page__grid" id="pub-grid">
-      {publications.map((pub) => <PublicationCard id={pub.id} publication={pub.data} />)}
-    </div>
-
-    <NetworkDivider />
-
-    <section class="publications-page__section reveal resources">
-      <span class="eyebrow">For other researchers</span>
-      <h2>Resources</h2>
-      <ul class="resources__list">
+      <ul class="rows pubs__list" id="pub-grid">
         {
-          resources.map((r) => (
-            <li class="resources__item">
-              {r.data.url ? (
-                <a class="resources__title" href={r.data.url} target="_blank" rel="noopener noreferrer">
-                  {r.data.title}
-                </a>
-              ) : (
-                <p class="resources__title">{r.data.title}</p>
-              )}
-              <p class="resources__desc">{r.data.description}</p>
+          publications.map((pub) => (
+            <li>
+              <PublicationCard id={pub.id} publication={pub.data} />
             </li>
           ))
         }
       </ul>
     </section>
+
+    {
+      resources.length > 0 && (
+        <section class="pubs__resources">
+          <p class="subhead">Resources</p>
+          <dl class="resources">
+            {resources.map((r) => (
+              <div class="resources__row">
+                <dt class="resources__title">
+                  {r.data.url ? (
+                    <a href={r.data.url} target="_blank" rel="noopener noreferrer">
+                      {r.data.title}
+                    </a>
+                  ) : (
+                    r.data.title
+                  )}
+                </dt>
+                <dd class="resources__desc">{r.data.description}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )
+    }
   </div>
 </BaseLayout>
 
 <style>
-  .publications-page {
-    padding-block: var(--space-6);
+  .pubs__head {
+    margin-bottom: var(--space-48);
   }
 
-  .publications-page__section {
-    margin-bottom: var(--space-6);
+  .pubs__figure {
+    margin-bottom: var(--space-80);
+    max-width: var(--width-wide);
   }
 
-  .publications-page__section h2 {
-    margin-bottom: var(--space-2);
+  .pubs__figure .fig {
+    max-width: var(--width-column);
   }
 
-  .publications-page__controls {
+  .pubs__list-section,
+  .pubs__resources {
+    max-width: var(--width-wide);
+  }
+
+  .pubs__controls {
+    flex-wrap: wrap;
+  }
+
+  .pubs__controls-right {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: var(--space-3);
+    align-items: baseline;
+    gap: var(--space-20);
   }
 
-  .publications-page__count {
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
+  .pubs__count {
+    color: var(--ink-mute);
   }
 
-  .publications-page__sort {
-    display: flex;
-    gap: var(--space-1);
-  }
-
-  .publications-page__sort button {
-    font-size: var(--text-xs);
+  /* The same control the reference article puts opposite a section
+     heading: one word that opens every row at once. */
+  .pubs__open-all {
+    padding: 0;
+    border: 0;
     background: none;
-    border: 1px solid var(--color-border-strong);
-    color: var(--color-text-muted);
-    padding: 0.3em 0.75em;
-    border-radius: var(--radius);
+    font-size: var(--size-caption-sm);
+    color: var(--ink-mute);
     cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: var(--rule-mid);
+    text-underline-offset: 0.18em;
+    transition: color var(--dur) var(--ease);
   }
 
-  .publications-page__sort button[data-active='true'] {
-    color: var(--color-bg-raised);
-    background: var(--color-accent);
-    border-color: var(--color-accent);
+  .pubs__open-all:hover {
+    color: var(--ink);
   }
 
-  /* A masonry column flow, not a uniform grid — cards vary a lot in
-     height (an image, or not; a long abstract, or a two-line one), so
-     forcing them into equal-height grid rows left tall gaps under the
-     short ones. Each card gets its own margin-bottom (columns has no
-     row-gap concept) and break-inside: avoid so it never splits across
-     a column. */
-  .publications-page__grid {
-    columns: 5;
-    column-gap: var(--space-3);
-  }
-
-  .publications-page__grid > :global(*) {
-    margin-bottom: var(--space-3);
-  }
-
-  @media (max-width: 1400px) {
-    .publications-page__grid {
-      columns: 4;
-    }
-  }
-
-  @media (max-width: 1100px) {
-    .publications-page__grid {
-      columns: 3;
-    }
-  }
-
-  @media (max-width: 860px) {
-    .publications-page__grid {
-      columns: 2;
-    }
-  }
-
-  @media (max-width: 640px) {
-    .publications-page__grid {
-      columns: 1;
-    }
-  }
-
-  @media (max-width: 640px) {
-    .publications-page__controls {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: var(--space-2);
-    }
-  }
-
-  .resources h2 {
-    margin-top: 0.2em;
-    margin-bottom: var(--space-4);
-  }
-
-  .resources__list {
+  /* Sorting is two words with a middot between them, not a control group —
+     the active one is simply the one set in ink. */
+  .pubs__sort {
     display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-    max-width: var(--prose-width);
+    align-items: baseline;
+    gap: 0.5em;
+    font-size: var(--size-caption);
   }
 
-  .resources__item {
-    padding: var(--space-3);
-    background: var(--color-bg-raised);
-    box-shadow: var(--shadow-card);
-    transition: background 0.15s var(--ease-out);
+  .pubs__sort button {
+    padding: 0;
+    border: 0;
+    background: none;
+    font-family: var(--serif);
+    font-size: var(--size-caption);
+    font-style: italic;
+    color: var(--ink-faint);
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 0.18em;
+    transition:
+      color var(--dur) var(--ease),
+      text-decoration-color var(--dur) var(--ease);
   }
 
-  .resources__item:hover {
-    background: var(--color-bg-inset);
+  .pubs__sort button:hover {
+    color: var(--ink);
+    text-decoration-color: var(--rule-mid);
+  }
+
+  .pubs__sort button[data-active='true'] {
+    color: var(--ink);
+    text-decoration-color: var(--ink);
+  }
+
+  .pubs__sort-sep {
+    color: var(--ink-faint);
+  }
+
+  /* Each row brings its own dotted rule, so the list's solid ones would
+     only double them. */
+  .pubs__list,
+  .pubs__list > li {
+    border: 0;
+  }
+
+  .pubs__resources {
+    margin-top: var(--space-80);
+  }
+
+  .resources {
+    margin: 0;
+  }
+
+  .resources__row {
+    display: grid;
+    grid-template-columns: 16rem minmax(0, 1fr);
+    gap: var(--space-24);
+    padding-block: var(--space-20);
+    border-bottom: 1px solid var(--rule);
   }
 
   .resources__title {
-    display: block;
-    margin-bottom: 0.3em;
-    font-weight: 600;
-    text-decoration: none;
-    color: var(--color-text);
-  }
-
-  a.resources__title:hover {
-    color: var(--color-accent);
+    font-size: var(--size-body-sm);
   }
 
   .resources__desc {
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
+    margin: 0;
+    font-size: var(--size-caption);
+    line-height: 1.6;
+    color: var(--ink-mute);
+  }
+
+  @media (max-width: 700px) {
+    .resources__row {
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+    }
   }
 </style>
 
@@ -201,12 +224,13 @@ const resources = (await getCollection('resources')).sort((a, b) => a.data.order
     if (!grid || !countEl) return;
     const cards = grid.querySelectorAll<HTMLElement>('[data-pub-card]');
     const visible = [...cards].filter((c) => c.dataset.dimmed !== 'true').length;
-    countEl.textContent = visible === cards.length ? `${cards.length} shown` : `${visible} of ${cards.length} shown`;
+    countEl.textContent =
+      visible === cards.length ? `${cards.length} papers` : `${visible} of ${cards.length} papers`;
   }
 
   document.addEventListener('pub-filter-change', updateCount);
-  // PublicationNetwork may have already applied a filter (and fired its
-  // event) before this listener was registered — sync once on load too.
+  // PublicationNetwork may have applied a filter (and fired its event)
+  // before this listener was registered — sync once on load too.
   updateCount();
 
   sortButtons.forEach((btn) => {
@@ -215,13 +239,29 @@ const resources = (await getCollection('resources')).sort((a, b) => a.data.order
       sortButtons.forEach((b) => (b.dataset.active = 'false'));
       btn.dataset.active = 'true';
       const key = btn.dataset.sort as 'year' | 'citations';
-      const cards = [...grid.querySelectorAll<HTMLElement>('[data-pub-card]')];
-      cards.sort((a, b) => {
-        const av = Number(a.dataset[key] ?? 0);
-        const bv = Number(b.dataset[key] ?? 0);
+      // The cards are wrapped in <li> rows — reorder the rows, not the
+      // cards, or the hairline rules end up detached from their entries.
+      const rows = [...grid.children] as HTMLElement[];
+      rows.sort((a, b) => {
+        const av = Number((a.querySelector('[data-pub-card]') as HTMLElement)?.dataset[key] ?? 0);
+        const bv = Number((b.querySelector('[data-pub-card]') as HTMLElement)?.dataset[key] ?? 0);
         return bv - av;
       });
-      cards.forEach((c) => grid.appendChild(c));
+      rows.forEach((row) => grid.appendChild(row));
     });
+  });
+
+  // Open all / close all. The label says what the next click will do.
+  const openAll = document.getElementById('pub-open-all');
+  openAll?.addEventListener('click', () => {
+    if (!grid) return;
+    const entries = [...grid.querySelectorAll<HTMLDetailsElement>('details.pub')];
+    // Rows filtered out by a topic are display:none, so they shouldn't
+    // count towards "are they all open?" or be opened behind the filter.
+    const shown = entries.filter((d) => d.dataset.dimmed !== 'true');
+    const shouldOpen = shown.some((d) => !d.open);
+    shown.forEach((d) => (d.open = shouldOpen));
+    openAll.textContent = shouldOpen ? 'Close all' : 'Open all';
+    openAll.setAttribute('aria-pressed', String(shouldOpen));
   });
 </script>

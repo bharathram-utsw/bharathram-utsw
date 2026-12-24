@@ -1,121 +1,199 @@
 ---
 import { render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
-import Avatar from './Avatar.astro';
+import { withBase } from '../lib/url';
 
 interface Props {
   member: CollectionEntry<'team'>;
-  // The PI's card reads as the lead of the roster, not just another
-  // entry in the grid — bigger photo, bigger name, sits alone above the
-  // rest rather than sharing a row with them.
+  // The PI's entry reads as the lead of the roster: a larger name, and the
+  // bio set at full reading size rather than as a note.
   featured?: boolean;
+  headingLevel?: 'h2' | 'h3';
 }
 
-const { member, featured = false } = Astro.props;
-const { data, body } = member;
-const hasBio = Boolean(body?.trim());
+const { member, featured = false, headingLevel = featured ? 'h2' : 'h3' } = Astro.props;
+const { data } = member;
+const hasBio = Boolean(member.body?.trim());
 const { Content } = await render(member);
-const avatarSize = featured ? 320 : 224;
+const Heading = headingLevel;
 ---
 
-<article class:list={['team-card', { 'team-card--featured': featured }]}>
-  <div class="team-card__photo-frame">
-    <Avatar name={data.name} size={avatarSize} class="team-card__photo" />
+<article
+  class:list={['member', { 'member--featured': featured, 'member--with-photo': data.photo }]}
+>
+  {/* The margin: role, contact, and the portrait when there is one. The
+      name and the bio keep the reading column to themselves. */}
+  <div class="member__rail">
+    {
+      data.photo && (
+        <div class="member__photo">
+          <img src={withBase(data.photo)} alt={data.name} loading="lazy" width="320" height="320" />
+        </div>
+      )
+    }
+
+    <p class="meta member__role">{data.role}</p>
+
+    {
+      data.email && (
+        <p class="member__contact">
+          <a class="mono" href={`mailto:${data.email}`}>
+            {data.email}
+          </a>
+        </p>
+      )
+    }
   </div>
-  <div class="team-card__body">
-    <h2>{data.name}</h2>
-    <p class="mono team-card__role">{data.role}</p>
+
+  <div class="member__body">
+    <Heading class="member__name">{data.name}</Heading>
+
     {
       hasBio ? (
-        <div class="prose team-card__bio">
+        <div class="prose member__bio">
           <Content />
         </div>
       ) : (
-        <p class="team-card__coming-soon">Bio coming soon.</p>
+        <p class="member__bio member__bio--empty">Bio coming soon.</p>
       )
     }
-    {data.email && (
-      <a class="mono team-card__email" href={`mailto:${data.email}`}>{data.email}</a>
-    )}
   </div>
 </article>
 
 <style>
-  .team-card {
+  .member {
     display: grid;
-    grid-template-columns: 14rem 1fr;
-    gap: var(--space-4);
-    padding: var(--space-4);
-    background: var(--color-bg-raised);
-    box-shadow: var(--shadow-card);
+    grid-template-columns: 11rem minmax(0, var(--width-column));
+    gap: var(--space-32);
+    align-items: start;
+    padding-block: var(--space-32);
   }
 
-  /* Featured (PI) card: bigger photo column, a top accent bar, and a
-     bigger name — the visual hierarchy the roster was missing between
-     the lead and the rest of the team. */
-  .team-card--featured {
-    grid-template-columns: 18rem 1fr;
-    border-top: 3px solid var(--color-accent);
-    padding-top: calc(var(--space-4) - 2px);
+  .member--featured,
+  .member--with-photo {
+    grid-template-columns: 13rem minmax(0, var(--width-column));
   }
 
-  .team-card--featured .team-card__body h2 {
-    font-size: var(--text-3xl);
+  /* Set level with the first line of the name beside it, not with the top
+     of its box — the two are different sizes. */
+  .member__role {
+    font-size: var(--size-body-sm);
+    padding-top: 0.2em;
   }
 
-  .team-card__photo-frame {
-    overflow: hidden;
+  .member--featured .member__role {
+    padding-top: 0.75em;
   }
 
-  /* Avatar is a child component — Astro doesn't stamp this component's
-     scope attribute onto elements a child renders, even for a class
-     passed in as a prop, so this needs :global() or it silently never
-     matches. */
-  :global(.team-card__photo) {
+  .member--with-photo .member__role {
+    padding-top: var(--space-16);
+  }
+
+  .member__photo img {
     width: 100%;
     height: auto;
     aspect-ratio: 1;
-    filter: grayscale(1);
-    transition: filter 0.3s var(--ease-out);
+    object-fit: cover;
+    border-radius: var(--radius);
+    /* Desaturated to sit inside a page with no other color in it; the full
+       image comes back when the entry is hovered or focused. */
+    filter: grayscale(1) contrast(0.95);
+    transition: filter 0.3s var(--ease);
   }
 
-  .team-card:hover :global(.team-card__photo),
-  .team-card:focus-within :global(.team-card__photo) {
-    filter: grayscale(0);
+  .member:hover .member__photo img,
+  .member:focus-within .member__photo img {
+    filter: none;
   }
 
-  .team-card__body h2 {
-    font-size: var(--text-xl);
+  .member__body {
+    max-width: var(--width-column);
   }
 
-  .team-card__role {
-    color: var(--color-accent);
-    font-size: var(--text-sm);
-    margin-block: 0.25em var(--space-2);
+  /* Ink, not the heading blue — a roster of names is a list, not a stack
+     of section headings. */
+  .member__name {
+    font-size: var(--size-h5);
+    line-height: var(--line-h5);
+    color: var(--ink);
   }
 
-  .team-card__coming-soon {
-    color: var(--color-text-muted);
+  .member--featured .member__name {
+    font-size: var(--size-h3);
+    line-height: var(--line-h3);
+  }
+
+  .member__bio {
+    margin-top: var(--space-16);
+    font-size: var(--size-body-sm);
+  }
+
+  .member--featured .member__bio {
+    font-size: var(--size-body);
+  }
+
+  .member__bio--empty {
+    font-style: italic;
+    color: var(--ink-mute);
+  }
+
+  /* The degree lines in several bios are written as bold leading phrases —
+     set them on their own line, in the mute ink, so they read as a short
+     credentials block above the prose instead of shouting inside it. */
+  .member__bio :global(p:first-child strong) {
+    font-weight: 400;
     font-style: italic;
   }
 
-  .team-card__bio :global(p) + :global(p) {
-    margin-top: var(--space-2);
+  .member__contact {
+    margin-top: var(--space-16);
   }
 
-  .team-card__email {
-    display: inline-block;
-    margin-top: var(--space-2);
-    font-size: var(--text-sm);
+  .member__contact a {
+    font-size: var(--size-caption-sm);
+    color: var(--ink-mute);
   }
 
-  @media (max-width: 640px) {
-    .team-card {
+  .member__contact a:hover {
+    color: var(--ink);
+  }
+
+  @media (max-width: 860px) {
+    .member,
+    .member--featured,
+    .member--with-photo {
       grid-template-columns: 1fr;
+      gap: var(--space-12);
     }
 
-    .team-card__photo-frame {
-      max-width: 10rem;
+    /* No margin left to hang anything in: the rail's three pieces become
+       rows of their own — role above the name as a label, contact below
+       the bio where it belongs. */
+    .member__rail {
+      display: contents;
+    }
+
+    .member__photo {
+      order: 0;
+    }
+
+    .member__role,
+    .member--featured .member__role,
+    .member--with-photo .member__role {
+      order: 1;
+      padding-top: 0;
+    }
+
+    .member__body {
+      order: 2;
+    }
+
+    .member__contact {
+      order: 3;
+    }
+
+    .member__photo {
+      max-width: 9rem;
     }
   }
 </style>

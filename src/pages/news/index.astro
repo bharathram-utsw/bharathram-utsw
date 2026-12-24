@@ -1,7 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import SectionHeading from '../../components/SectionHeading.astro';
 import NewsCard from '../../components/NewsCard.astro';
 import { withBase } from '../../lib/url';
 
@@ -9,63 +8,79 @@ const posts = (await getCollection('news', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
 const photos = (await getCollection('gallery')).sort((a, b) => a.data.order - b.data.order);
-
-const hrefForPost = (post: (typeof posts)[number]) =>
-  post.data.type === 'press' && post.data.externalUrl ? post.data.externalUrl : withBase(`/news/${post.id}/`);
 ---
 
 <BaseLayout title="News" description="News, updates, and photos from the Mondal Lab.">
-  <div class="container news-page">
-    <SectionHeading level="h1">News</SectionHeading>
+  <div class="page page-body">
+    <header class="column news__head rise">
+      <h1>News</h1>
+    </header>
 
-    <div class="news-page__tabs" role="tablist" aria-label="News and Gallery">
-      <button type="button" class="mono" role="tab" id="tab-news" aria-controls="panel-news" aria-selected="true" data-tab="news" data-active="true">
-        News
-      </button>
-      <button type="button" class="mono" role="tab" id="tab-gallery" aria-controls="panel-gallery" aria-selected="false" data-tab="gallery" data-active="false">
-        Gallery
-      </button>
-    </div>
-
-    <div class="news-page__layout" id="panel-news" role="tabpanel" aria-labelledby="tab-news" data-panel="news">
-      <div class="news-page__grid">
-        {posts.map((post) => <NewsCard post={post} headingLevel="h2" />)}
+    <div class="section-head news__bar rise rise-2">
+      <div class="news__tabs" role="tablist" aria-label="News and Gallery">
+        <button
+          type="button"
+          role="tab"
+          id="tab-news"
+          aria-controls="panel-news"
+          aria-selected="true"
+          data-tab="news"
+          data-active="true">Writing</button
+        >
+        <span class="news__tab-sep" aria-hidden="true">·</span>
+        <button
+          type="button"
+          role="tab"
+          id="tab-gallery"
+          aria-controls="panel-gallery"
+          aria-selected="false"
+          data-tab="gallery"
+          data-active="false">Gallery</button
+        >
       </div>
-
-      <aside class="widget news-page__archive">
-        <p class="widget__label">Archive</p>
-        <ul class="news-page__archive-list">
-          {
-            posts.map((post) => (
-              <li>
-                <a
-                  href={hrefForPost(post)}
-                  target={post.data.type === 'press' ? '_blank' : undefined}
-                  rel={post.data.type === 'press' ? 'noopener noreferrer' : undefined}
-                >
-                  <span class="mono news-page__archive-date">
-                    {post.data.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
-                  </span>
-                  <span class="news-page__archive-title">{post.data.title}</span>
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </aside>
+      <!-- Updated by the tab script so the count always describes what is
+           actually on screen. -->
+      <p class="eyebrow section-head__aside" id="news-count">
+        {posts.length} {posts.length === 1 ? 'entry' : 'entries'}
+      </p>
     </div>
 
-    <div class="gallery-page__grid" id="panel-gallery" role="tabpanel" aria-labelledby="tab-gallery" data-panel="gallery" hidden>
+    <div id="panel-news" role="tabpanel" aria-labelledby="tab-news" data-panel="news">
+      <ul class="rows news__feed">
+        {
+          posts.map((post) => (
+            <li>
+              <NewsCard post={post} headingLevel="h2" />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div
+      class="gallery"
+      id="panel-gallery"
+      role="tabpanel"
+      aria-labelledby="tab-gallery"
+      data-panel="gallery"
+      hidden
+    >
       {
         photos.map((photo, i) => (
-          <figure class="gallery-tile" data-placeholder={photo.data.placeholder}>
-            <span class="mono gallery-tile__index" aria-hidden="true">{String(i + 1).padStart(3, '0')}</span>
-            {photo.data.image ? (
-              <img src={photo.data.image} alt={photo.data.alt} loading="lazy" />
-            ) : (
-              <div class="gallery-tile__placeholder" role="img" aria-label={photo.data.alt} />
-            )}
-            <figcaption class="mono gallery-tile__caption">{photo.data.caption}</figcaption>
+          <figure class="plate">
+            <div class="plate__mat">
+              {photo.data.image ? (
+                <img src={withBase(photo.data.image)} alt={photo.data.alt} loading="lazy" />
+              ) : (
+                <div class="plate__empty" role="img" aria-label={photo.data.alt} />
+              )}
+            </div>
+            <figcaption class="plate__caption">
+              <span class="mono plate__index" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <span class="caption">{photo.data.caption}</span>
+            </figcaption>
           </figure>
         ))
       }
@@ -74,161 +89,124 @@ const hrefForPost = (post: (typeof posts)[number]) =>
 </BaseLayout>
 
 <style>
-  .news-page {
-    padding-block: var(--space-6);
+  .news__head {
+    margin-bottom: var(--space-48);
   }
 
-  .news-page__tabs {
+  .news__bar {
+    max-width: var(--width-wide);
+  }
+
+  /* Two words with a middot between them rather than a pair of tab
+     buttons — the selected one is simply the one set in ink. */
+  .news__tabs {
     display: flex;
-    gap: var(--space-1);
-    margin-bottom: var(--space-4);
+    align-items: baseline;
+    gap: 0.5em;
   }
 
-  .news-page__tabs button {
-    font-size: var(--text-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
+  .news__tabs button {
+    padding: 0;
+    border: 0;
     background: none;
-    border: 1px solid var(--color-border-strong);
-    color: var(--color-text-muted);
-    padding: 0.4em 1em;
+    font-family: var(--serif);
+    font-size: var(--size-body-sm);
+    color: var(--ink-faint);
     cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 0.18em;
+    transition:
+      color var(--dur) var(--ease),
+      text-decoration-color var(--dur) var(--ease);
   }
 
-  .news-page__tabs button[data-active='true'] {
-    color: var(--color-bg-raised);
-    background: var(--color-accent);
-    border-color: var(--color-accent);
-    font-weight: 700;
+  .news__tabs button:hover {
+    color: var(--ink);
+    text-decoration-color: var(--rule-mid);
   }
 
-  /* Blog layout: the feed reads top-to-bottom as the main content, with
-     a compact chronological index beside it (not a duplicate of the
-     feed — a quick way to jump straight to an older post without
-     scrolling past everything newer). */
-  .news-page__layout {
+  .news__tabs button[data-active='true'] {
+    color: var(--ink);
+    text-decoration-color: var(--ink);
+  }
+
+  .news__tab-sep {
+    color: var(--ink-faint);
+  }
+
+  /* Dotted rules between entries, as on the reference's evidence list:
+     they separate without ruling the page into boxes. */
+  .news__feed {
+    max-width: var(--width-wide);
+    border-top: 0;
+  }
+
+  .news__feed > li {
+    border-bottom: 1px dotted var(--rule-mid);
+  }
+
+  /* ---- Gallery ---- */
+  .gallery {
     display: grid;
-    grid-template-columns: 1fr 18rem;
-    gap: var(--space-4);
-    align-items: start;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: var(--space-40) var(--space-32);
+    max-width: var(--width-wide);
+    padding-top: var(--space-40);
   }
 
-  .news-page__grid {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-    min-width: 0;
+  .plate__mat {
+    padding: var(--space-8);
+    background: var(--paper-tint);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
   }
 
-  .news-page__archive {
-    position: sticky;
-    top: calc(var(--header-height) + var(--space-4));
-    max-height: calc(100vh - var(--header-height) - var(--taskbar-height) - var(--space-6));
-    overflow-y: auto;
-  }
-
-  .news-page__archive-list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-  }
-
-  .news-page__archive-list a {
-    display: block;
-    text-decoration: none;
-    color: inherit;
-  }
-
-  .news-page__archive-date {
-    display: block;
-    font-size: var(--text-xs);
-    color: var(--color-text-muted);
-  }
-
-  .news-page__archive-title {
-    font-size: var(--text-sm);
-    font-weight: 600;
-    transition: color 0.15s var(--ease-out);
-  }
-
-  .news-page__archive-list a:hover .news-page__archive-title {
-    color: var(--color-accent);
-  }
-
-  @media (max-width: 900px) {
-    .news-page__layout {
-      grid-template-columns: 1fr;
-    }
-
-    .news-page__archive {
-      position: static;
-      max-height: none;
-    }
-  }
-
-  .gallery-page__grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
-    gap: var(--space-3);
-  }
-
-  .gallery-tile {
-    position: relative;
-    margin: 0;
-    overflow: hidden;
-    background: var(--color-bg-raised);
-    box-shadow: var(--shadow-card);
-  }
-
-  .gallery-tile__index {
-    position: absolute;
-    top: var(--space-2);
-    left: var(--space-2);
-    z-index: 1;
-    font-size: var(--text-xs);
-    letter-spacing: 0.03em;
-    color: var(--color-bg);
-    background: var(--color-text);
-    padding: 0.15em 0.45em;
-  }
-
-  .gallery-tile img {
-    display: block;
+  .plate__mat img {
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
+    border-radius: var(--radius);
   }
 
-  .gallery-tile__placeholder {
+  /* No photograph yet — a flat sheet of the sunk paper tone, not a black
+     rectangle, so an empty gallery still reads as "plates, unfilled". */
+  .plate__empty {
     aspect-ratio: 4 / 3;
-    background: var(--color-text);
+    background: var(--paper-sunk);
+    border-radius: var(--radius);
   }
 
-  .gallery-tile__caption {
-    padding: var(--space-2);
-    font-size: var(--text-xs);
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-    color: var(--color-text-muted);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    border-top: 1px solid var(--color-border);
+  .plate__caption {
+    display: flex;
+    gap: 0.8em;
+    margin-top: var(--space-12);
   }
 
-  /* The scoped .news-page__grid/.gallery-page__grid `display` rules above
-     carry the same specificity as the browser's default [hidden] rule
-     once Astro's scope attribute is added to both — an explicit rule here
-     (one selector more specific) is what actually makes toggling the
-     `hidden` attribute win. */
+  .plate__index {
+    font-size: var(--size-caption-sm);
+    color: var(--ink-faint);
+    flex-shrink: 0;
+  }
+
+  /* The scoped `display` rule above carries the same specificity as the
+     browser's default [hidden] rule once Astro's scope attribute is on
+     both — an explicit rule here is what makes toggling `hidden` win. */
   [data-panel][hidden] {
     display: none;
   }
 </style>
 
 <script>
-  const tabs = document.querySelectorAll<HTMLButtonElement>('.news-page__tabs [data-tab]');
+  const tabs = document.querySelectorAll<HTMLButtonElement>('.news__tabs [data-tab]');
   const panels = document.querySelectorAll<HTMLElement>('[data-panel]');
+  const countEl = document.getElementById('news-count');
+  const counts: Record<string, string> = {
+    news: countEl?.textContent?.trim() ?? '',
+    gallery: '',
+  };
+  const plates = document.querySelectorAll('.gallery .plate').length;
+  counts.gallery = `${plates} ${plates === 1 ? 'plate' : 'plates'}`;
 
   function activate(target: string | undefined) {
     tabs.forEach((t) => {
@@ -239,6 +217,7 @@ const hrefForPost = (post: (typeof posts)[number]) =>
     panels.forEach((panel) => {
       panel.hidden = panel.dataset.panel !== target;
     });
+    if (countEl && target && counts[target]) countEl.textContent = counts[target];
   }
 
   tabs.forEach((tab) => {
@@ -246,7 +225,7 @@ const hrefForPost = (post: (typeof posts)[number]) =>
   });
 
   // An old /gallery link redirects here with #gallery (see astro.config.mjs)
-  // — land straight on that tab instead of News.
+  // — land straight on that tab instead of the writing feed.
   if (window.location.hash === '#gallery') {
     activate('gallery');
   }

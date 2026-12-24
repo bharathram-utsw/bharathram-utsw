@@ -1,114 +1,100 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import SectionHeading from '../components/SectionHeading.astro';
 import TeamMemberCard from '../components/TeamMemberCard.astro';
-import NetworkDivider from '../components/NetworkDivider.astro';
 import { withBase } from '../lib/url';
 
 const team = (await getCollection('team')).sort((a, b) => a.data.order - b.data.order);
 const pi = team.find((m) => m.data.isPI);
 const postdocs = team.filter((m) => !m.data.isPI && m.data.role.includes('Postdoctoral'));
 const staff = team.filter((m) => !m.data.isPI && !m.data.role.includes('Postdoctoral'));
+
+const groups = [
+  { label: 'Postdoctoral research', members: postdocs },
+  { label: 'Lab administration', members: staff },
+].filter((g) => g.members.length > 0);
 ---
 
 <BaseLayout title="Team" description="Meet the Mondal Lab team at UT Southwestern Medical Center.">
-  <div class="container team-page">
-    <SectionHeading level="h1">Team</SectionHeading>
+  <div class="page page-body">
+    <header class="column team__head rise">
+      <h1>Team</h1>
+    </header>
 
     {
       pi && (
-        <div class="team-page__pi">
+        <section class="team__section">
+          <p class="subhead">Principal investigator</p>
           <TeamMemberCard member={pi} featured />
-        </div>
+        </section>
       )
     }
 
     {
-      postdocs.length > 0 && (
-        <>
-          <p class="widget__label team-page__roster-label">Postdoctoral Research</p>
-          <div class="team-page__roster">
-            {postdocs.map((member) => <TeamMemberCard member={member} />)}
-          </div>
-        </>
-      )
+      groups.map((group) => (
+        <section class="team__section">
+          <p class="subhead">{group.label}</p>
+          <ul class="rows team__roster">
+            {group.members.map((member) => (
+              <li>
+                <TeamMemberCard member={member} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
     }
 
-    {
-      staff.length > 0 && (
-        <>
-          <p class="widget__label team-page__roster-label">Lab Administration</p>
-          <div class="team-page__roster">
-            {staff.map((member) => <TeamMemberCard member={member} />)}
-          </div>
-        </>
-      )
-    }
-
-    <NetworkDivider />
-
-    <div class="widget team-page__hiring">
-      <p class="widget__label">Join the lab</p>
-      <h2>We're hiring</h2>
-      <p class="prose">
-        The lab is actively looking for talented postdocs and graduate students interested in the
-        computational biology of vision and aging — genomics, epigenomics, metabolism, and network
-        analysis applied to retinal disease. Applications are welcome from postdoctoral, graduate,
-        and intern candidates alike.
-      </p>
-      <div class="team-page__hiring-grid">
-        <div>
-          <p class="mono team-page__hiring-label">To apply</p>
-          <p class="prose">Send a CV and a short note on your research interests.</p>
+    <section class="team__section">
+      <div class="column team__join">
+        <h2>We're hiring</h2>
+        <div class="prose">
+          <p>
+            The lab is actively looking for talented postdocs and graduate students interested in
+            the computational biology of vision and aging — genomics, epigenomics, metabolism, and
+            network analysis applied to retinal disease. Applications are welcome from
+            postdoctoral, graduate, and intern candidates alike.
+          </p>
+          <p>
+            To apply, send a CV and a short note on your research interests. Contact details are on
+            the <a href={withBase('/contact')}>contact page</a>.
+          </p>
         </div>
       </div>
-      <p class="mono team-page__hiring-contact">Contact: — (coming soon, see the <a href={withBase('/contact')}>Contact</a> page)</p>
-    </div>
+    </section>
   </div>
 </BaseLayout>
 
 <style>
-  .team-page {
-    padding-block: var(--space-6);
+  .team__head {
+    margin-bottom: var(--space-64);
   }
 
-  .team-page__pi {
-    margin-bottom: var(--space-6);
+  .team__section {
+    max-width: var(--width-wide);
   }
 
-  .team-page__roster-label {
-    margin-bottom: var(--space-2);
+  .team__section + .team__section {
+    margin-top: var(--space-80);
   }
 
-  .team-page__roster {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-    margin-bottom: var(--space-6);
+  /* The rule under a .subhead already closes the top of the list, so the
+     roster's own top border would double it. */
+  .team__roster {
+    border-top: 0;
   }
 
-  .team-page__hiring h2 {
-    margin-top: 0.2em;
-    margin-bottom: var(--space-2);
+  .team__join {
+    padding-top: var(--space-32);
   }
 
-  .team-page__hiring-grid {
-    max-width: 28rem;
-    margin-top: var(--space-4);
-    padding-top: var(--space-4);
-    border-top: 1px solid var(--color-line);
+  .team__join h2 {
+    font-size: var(--size-h4);
+    line-height: var(--line-h4);
   }
 
-  .team-page__hiring-label {
-    font-size: var(--text-xs);
-    color: var(--color-accent);
-    margin-bottom: 0.4em;
+  .team__join .prose {
+    margin-top: var(--space-16);
+    font-size: var(--size-body-sm);
   }
-
-  .team-page__hiring-contact {
-    margin-top: var(--space-4);
-    color: var(--color-text-muted);
-  }
-
 </style>

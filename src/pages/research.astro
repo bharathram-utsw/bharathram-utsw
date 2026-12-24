@@ -1,151 +1,126 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import SectionHeading from '../components/SectionHeading.astro';
-import ThemeGlyph from '../components/ThemeGlyph.astro';
+import { researchPrograms } from '../data/research';
 import { withBase } from '../lib/url';
-
-// Text and framing verbatim from mondal-lab.com/research — this page
-// mirrors the lab's own description of its two research programs rather
-// than a paraphrase of it.
-const processes = [
-  {
-    title: 'Assembling the Retinal Diseasome',
-    glyphSeed: 0,
-    body: "Retinal degenerative diseases and underlying causes are diverse. Genetic factors play significant roles in inherited retinal degenerations (IRD) as well as complex diseases such as age-related macular degenerations. Despite fixed-at-birth genetic makeup, pathological manifestations in the retina are age dependent. This leads to our hypothesis that in the pre-disease retina, unrelated genetic mutations converge to a finite set of disease onset programs. We aim to capture this framework in a retinal diseasome (a concept inspired by the human diseasome). Through multi-omic studies in disease models, the retinal diseasome will capture genetic factors, disease processes, and counteracting pathways that attempt to restore homeostasis.",
-    image: '/images/retinal-diseasome-diagram.png',
-    imageAlt:
-      'Diagram tracing retinal neurodegeneration (RP, LCA, AMD) through disease genes to affected photoreceptor and other retinal cells to retinal cell death and vision loss, integrated into a retinal diseasome network; below, time series, multi-omic, network, and machine learning data layers feeding an IRD gene network',
-  },
-  {
-    title: 'Uncovering Molecular Links Between Retinal Gene Regulation and the Environment',
-    glyphSeed: 1,
-    body: 'Aging is associated with declining visual acuity and is the primary risk factor for age-related neurodegenerative diseases. Spontaneous epigenetic alterations are known drivers of cellular aging and have been demonstrated in the retina. Environmental factors such as diet and nutrition modulate aging-retinal health and are risk factors in age-related diseases. Short- and long-term experiments in murine cohorts can model influence of independent environmental factors (eg. diet and nutrition) on retinal aging. We investigate how lifestyle choices, such as nutrition, influence retinal molecular landscapes and especially the Epigenome-Metabolism nexus.',
-    image: '/images/epigenome-metabolism-diagram.png',
-    imageAlt:
-      'Diagram showing retinal transcriptome, epigenome, and metabolome data, plus other organs, feeding an integrative analysis that resolves a gene regulatory network at the intersection of aging, diet, and the epigenome-metabolism nexus',
-  },
-];
 ---
 
 <BaseLayout
   title="Research"
   description="The Mondal Lab studies retinal diseasome assembly and environmental-molecular interactions in retinal aging, combining genomics, epigenomics, metabolism, and network analysis."
 >
-  <div class="container research-page">
-    <SectionHeading level="h1">Research</SectionHeading>
-    <p class="prose research-page__lede reveal">
-      Two convergent research programs, one question: why do so many different causes — genetic,
-      metabolic, environmental — end up producing the same handful of disease outcomes in the
-      retina?
-    </p>
+  <div class="page page-body">
+    <header class="column research__head rise">
+      <h1>Research</h1>
+    </header>
 
-    <div class="process-list reveal">
-      {
-        processes.map((p) => (
-          <div class="widget process">
-            <div class="process__row">
-              <div class="process__body">
-                <div class="process__head">
-                  <ThemeGlyph class="process__glyph" seed={p.glyphSeed} />
-                  <h2 class="process__title">{p.title}</h2>
-                </div>
-                <p class="prose process__text">{p.body}</p>
-              </div>
-              <figure class="process__figure">
-                <img src={withBase(p.image)} alt={p.imageAlt} loading="lazy" />
-              </figure>
+    {
+      researchPrograms.map((program, i) => (
+        <section class="program" id={program.slug}>
+          {/* The numeral lives in the margin, level with the title, and
+              stays there as the section scrolls past. */}
+          <p class="mono program__index" aria-hidden="true">
+            {String(i + 1).padStart(2, '0')}
+            <span class="program__index-of">{` / ${String(researchPrograms.length).padStart(2, '0')}`}</span>
+          </p>
+
+          <div class="program__main">
+            <div class="section-head program__head">
+              <h2 class="program__title">{program.title}</h2>
             </div>
+
+            <div class="prose program__body">
+              <p>{program.body}</p>
+            </div>
+
+            <figure class="program__figure">
+              <div class="figure-mat">
+                <img src={withBase(program.image)} alt={program.imageAlt} loading="lazy" />
+              </div>
+              <figcaption class="fig program__caption">
+                <b class="fig__label">Fig. {i + 1}</b>
+                <span class="caption">{program.caption}</span>
+              </figcaption>
+            </figure>
           </div>
-        ))
-      }
-    </div>
+        </section>
+      ))
+    }
   </div>
 </BaseLayout>
 
 <style>
-  .research-page {
-    padding-block: var(--space-6);
+  .research__head {
+    margin-bottom: var(--space-64);
   }
 
-  .research-page__lede {
-    font-size: var(--text-lg);
-    color: var(--color-text-muted);
-    max-width: 56ch;
-    margin-bottom: var(--space-4);
+  /* A margin and a measure: the numeral sits out in the left margin and
+     everything that is read — title, rule, prose, figure — lines up in
+     one column under it. That left-hand strip is what makes two long
+     passages of prose read as two distinct programs rather than one
+     continuous essay. */
+  .program {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, var(--width-column));
+    gap: var(--space-32);
   }
 
-  .process-list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
+  .program + .program {
+    margin-top: var(--space-96);
   }
 
-  .process__row {
-    display: flex;
-    gap: var(--space-5);
-    align-items: flex-start;
+  .program__index {
+    position: sticky;
+    top: calc(var(--bar-height) + var(--space-32));
+    font-size: var(--size-caption-sm);
+    color: var(--utsw);
+    /* Level with the cap height of the title beside it. */
+    padding-top: 0.55em;
   }
 
-  .process__body {
-    flex: 1 1 26rem;
-    min-width: 0;
+  .program__index-of {
+    color: var(--ink-faint);
   }
 
-  .process__figure {
-    flex: 0 0 26rem;
+  .program__title {
+    max-width: 24ch;
   }
 
-  .process__head {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    margin-bottom: var(--space-3);
+  .program__body {
+    margin-top: var(--space-32);
   }
 
-  .process__glyph {
-    width: 2.5rem;
-    height: 2.5rem;
-    flex-shrink: 0;
+  /* The diagram sits in the text column, not across the page: at full
+     measure these figures are taller than the screen and read as the
+     subject of the section rather than as support for it. The height cap
+     catches the portrait-format ones, which would otherwise still run
+     long at column width. */
+  .program__figure {
+    margin-top: var(--space-48);
   }
 
-  .process__title {
-    font-size: var(--text-xl);
+  .program__figure img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 30rem;
+    margin-inline: auto;
   }
 
-  .process__text {
-    color: var(--color-text-muted);
+  .program__caption {
+    margin-top: var(--space-12);
   }
 
-  .process__figure img {
-    width: 100%;
-    height: 100%;
-    max-height: 26rem;
-    object-fit: contain;
-  }
-
-  /* These are raster diagrams with a white background and black text
-     baked in — they can't follow the theme tokens on their own. Inverting
-     lightness (then rotating hue back) keeps the diagram's own colors
-     roughly recognizable while flipping white-with-black-text to
-     dark-with-light-text, so it actually sits inside a dark page instead
-     of staying a bright rectangle regardless of theme. */
-  :root[data-theme='night'] .process__figure img {
-    filter: invert(1) hue-rotate(180deg);
-  }
-
+  /* Below the measure there is no margin left to put anything in, so the
+     numeral comes back inline above the title. */
   @media (max-width: 860px) {
-    .process__row {
-      flex-direction: column;
+    .program {
+      grid-template-columns: 1fr;
+      gap: var(--space-16);
     }
 
-    .process__figure {
-      flex: 0 0 auto;
-      width: 100%;
-      order: -1;
-    }
-
-    .process__figure img {
-      max-height: 20rem;
+    .program__index {
+      position: static;
+      padding-top: 0;
     }
   }
 </style>

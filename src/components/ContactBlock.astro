@@ -2,100 +2,157 @@
 const ADDRESS = '5323 Harry Hines Blvd, Dallas, TX 75390';
 const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(ADDRESS);
 const mapEmbedUrl = 'https://www.google.com/maps?q=' + encodeURIComponent(ADDRESS) + '&output=embed';
+
+const rows = [
+  { label: 'Email', value: null },
+  { label: 'Phone', value: null },
+  { label: 'Social', value: null },
+];
 ---
 
-<div class="contact-block">
-  <div class="widget contact-block__map">
-    <iframe
-      class="contact-block__map-embed"
-      src={mapEmbedUrl}
-      loading="lazy"
-      referrerpolicy="no-referrer-when-downgrade"
-      title="Map showing the Mondal Lab's location at UT Southwestern Medical Center"
-    ></iframe>
-    <a class="mono contact-block__map-link" href={mapsUrl} target="_blank" rel="noopener noreferrer"
-      >Open in Google Maps →</a
-    >
-  </div>
-
-  <div class="contact-block__rows-wrap">
-    <div class="widget">
-      <p class="contact-block__address">
-        UT Southwestern Medical Center<br />
+<div class="contact">
+  <div class="contact__details">
+    <section class="contact__where">
+      <p class="eyebrow contact__label">Where</p>
+      <p class="contact__address">
         Department of Ophthalmology<br />
+        UT Southwestern Medical Center<br />
         5323 Harry Hines Blvd<br />
         Dallas, TX 75390, USA
       </p>
-    </div>
+    </section>
 
-    <div class="widget">
-      <dl class="contact-block__rows">
-        <div>
-          <dt class="mono">Email</dt>
-          <dd class="contact-block__placeholder">— (coming soon)</dd>
-        </div>
-        <div>
-          <dt class="mono">Phone</dt>
-          <dd class="contact-block__placeholder">— (coming soon)</dd>
-        </div>
-        <div>
-          <dt class="mono">Social</dt>
-          <dd class="contact-block__placeholder">— (coming soon)</dd>
-        </div>
+    <section class="contact__reach">
+      <p class="eyebrow contact__label">Reach the lab</p>
+      <dl class="contact__rows">
+        {
+          rows.map((row) => (
+            <div class="contact__row">
+              <dt>{row.label}</dt>
+              <dd>{row.value ?? <span class="contact__pending">coming soon</span>}</dd>
+            </div>
+          ))
+        }
       </dl>
-    </div>
+    </section>
   </div>
+
+  <figure class="contact__map">
+    <div class="contact__map-frame">
+      <iframe
+        src={mapEmbedUrl}
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Map showing the Mondal Lab's location at UT Southwestern Medical Center"
+      ></iframe>
+    </div>
+    <figcaption class="fig contact__map-foot">
+      <b class="fig__label">Map</b>
+      <span>
+        <span class="caption">
+          The lab is on the UT Southwestern campus in Dallas, off Harry Hines Boulevard.
+        </span>
+        <a class="more-link contact__map-link" href={mapsUrl} target="_blank" rel="noopener noreferrer">
+          Open in Google Maps →
+        </a>
+      </span>
+    </figcaption>
+  </figure>
 </div>
 
 <style>
-  .contact-block__map {
-    margin-bottom: var(--space-4);
+  .contact {
+    display: grid;
+    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+    gap: var(--space-64);
+    align-items: start;
+    max-width: var(--width-wide);
   }
 
-  .contact-block__map-embed {
-    display: block;
-    width: 100%;
-    height: 22rem;
-    box-shadow: var(--shadow-card);
-  }
-
-  .contact-block__map-link {
-    display: inline-block;
-    margin-top: var(--space-2);
-    font-size: var(--text-sm);
-    text-decoration: none;
-  }
-
-  .contact-block__rows-wrap {
+  .contact__details {
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-4);
+    flex-direction: column;
+    gap: var(--space-48);
   }
 
-  .contact-block__rows-wrap > .widget {
-    flex: 1 1 16rem;
+  .contact__label {
+    padding-bottom: var(--space-8);
+    border-bottom: 1px solid var(--rule-strong);
+    margin-bottom: var(--space-16);
   }
 
-  .contact-block__address {
-    color: var(--color-text-muted);
+  .contact__address {
+    font-size: var(--size-body-sm);
+    line-height: 1.75;
+    color: var(--ink-soft);
   }
 
-  .contact-block__rows > div {
-    display: flex;
-    gap: var(--space-2);
-    padding-block: var(--space-1);
-    border-bottom: 1px solid var(--color-border);
+  .contact__rows {
+    margin: 0;
   }
 
-  .contact-block__rows dt {
-    width: 5rem;
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
+  .contact__row {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    gap: var(--space-16);
+    padding-block: var(--space-12);
+    border-bottom: 1px solid var(--rule);
+    font-size: var(--size-body-sm);
   }
 
-  .contact-block__placeholder {
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
+  .contact__row dt {
     font-style: italic;
+    color: var(--ink-mute);
+  }
+
+  .contact__row dd {
+    margin: 0;
+  }
+
+  .contact__pending {
+    font-style: italic;
+    color: var(--ink-faint);
+  }
+
+  /* The embed is the only piece of someone else's colour on the site —
+     desaturated to a drawn map, and brought back on hover for anyone
+     actually using it to navigate. */
+  .contact__map-frame {
+    padding: var(--space-8);
+    background: var(--paper-tint);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+  }
+
+  /* A figure on the page, not the page's subject: tall enough to place
+     the campus, short enough that the address beside it still leads. */
+  .contact__map-frame iframe {
+    width: 100%;
+    height: 19rem;
+    border: 0;
+    border-radius: var(--radius);
+    filter: grayscale(1) contrast(0.92);
+    transition: filter 0.4s var(--ease);
+  }
+
+  .contact__map-frame:hover iframe,
+  .contact__map-frame:focus-within iframe {
+    filter: none;
+  }
+
+  .contact__map-link {
+    display: block;
+    margin-top: var(--space-8);
+  }
+
+  @media (max-width: 860px) {
+    .contact {
+      grid-template-columns: 1fr;
+      gap: var(--space-48);
+    }
+
+    .contact__map-frame iframe {
+      height: 15rem;
+    }
   }
 </style>

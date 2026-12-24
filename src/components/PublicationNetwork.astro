@@ -1,15 +1,19 @@
 ---
 // An interactive topic network: one node per keyword, sized by how many
 // publications carry it; edges connect topics that co-occur on the same
-// paper. Drag nodes around, or click one (or several) to filter the card
-// grid below — the same real keyword data that drives the Home hero, reused
-// here as both art and navigation.
+// paper. Drag a node, or click one (or several) to filter the list below —
+// the same real keyword data that drives the Home page wheel, reused here
+// as both figure and navigation.
+//
+// Drawn as line work: open circles with a graphite rim on paper, hairline
+// edges, and one warm fill marking a selected topic. Nothing moves unless
+// a node is being dragged.
 //
 // Scoped to the vision-era publication record (see src/lib/publications.ts)
 // — the PI's earlier microbial/genomics-era PhD work isn't the lab's
 // current focus, so it's excluded here even though it's still fully listed
 // (and still filterable-away, once a vision topic is selected) in the
-// publications grid below.
+// publications list below.
 import { getCollection } from 'astro:content';
 import { isVisionEra } from '../lib/publications';
 
@@ -52,101 +56,125 @@ const edges = [...edgeWeights.entries()]
 const graphData = JSON.stringify({ nodes: topics, edges });
 ---
 
-<div class="pub-network">
-  <div class="pub-network__canvas-wrap">
+<div class="topics">
+  <div class="topics__frame">
     <canvas
-      class="pub-network__canvas"
+      class="topics__canvas"
       id="pub-network-canvas"
       tabindex="0"
       role="group"
-      aria-label="Interactive topic network — drag a node, or click to filter publications below"
+      aria-label="Interactive topic network — drag a node, or click to filter the publications below"
     ></canvas>
-    <div class="pub-network__tooltip" id="pub-network-tooltip" hidden></div>
+    <div class="topics__tooltip" id="pub-network-tooltip" hidden></div>
     <script type="application/json" id="pub-network-data" set:html={graphData} />
   </div>
-  <div class="pub-network__active" id="pub-network-active" hidden>
-    <span class="mono">Filtered by:</span>
-    <span id="pub-network-active-list"></span>
-    <button type="button" class="mono pub-network__clear" id="pub-network-clear">Clear ×</button>
+
+  <!-- No hint line here: the page that uses this figure carries the
+       numbered legend that explains it. -->
+  <div class="topics__foot">
+    <p class="topics__active" id="pub-network-active" hidden>
+      <span class="topics__active-label">Showing</span>
+      <span class="topics__active-list" id="pub-network-active-list"></span>
+      <button type="button" class="topics__clear" id="pub-network-clear">clear</button>
+    </p>
   </div>
+
   <noscript>
-    <p class="mono pub-network__noscript">JavaScript is off — showing every publication below, unfiltered.</p>
+    <p class="caption">JavaScript is off — every publication is listed below, unfiltered.</p>
   </noscript>
 </div>
 
 <style>
-  .pub-network {
-    margin-bottom: var(--space-5);
+  .topics {
+    max-width: var(--width-wide);
   }
 
-  .pub-network__canvas-wrap {
+  .topics__frame {
     position: relative;
     overflow: hidden;
+    background: var(--paper-tint);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
   }
 
-  .pub-network__canvas {
+  .topics__canvas {
     display: block;
     width: 100%;
-    height: 600px;
+    height: 560px;
     touch-action: none;
-    cursor: grab;
+    cursor: default;
   }
 
-  .pub-network__canvas:active {
-    cursor: grabbing;
-  }
-
-  .pub-network__tooltip {
+  .topics__tooltip {
     position: absolute;
-    pointer-events: none;
-    background: var(--color-ink);
-    color: var(--color-on-ink);
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    line-height: 1.4;
-    padding: 0.5em 0.75em;
-    border-radius: var(--radius);
-    transform: translate(-50%, calc(-100% - 10px));
     z-index: 2;
+    pointer-events: none;
+    padding: var(--space-6) var(--space-12);
+    background: var(--paper-raised);
+    border: 1px solid var(--rule-mid);
+    border-radius: var(--radius);
+    color: var(--ink);
+    font-size: var(--size-caption-sm);
+    line-height: 1.45;
     white-space: nowrap;
+    transform: translate(-50%, calc(-100% - 10px));
   }
 
-  .pub-network__active {
+  /* Only ever holds the active-filter line, so it collapses to nothing
+     until a topic is selected. */
+  .topics__foot {
     display: flex;
-    align-items: center;
     flex-wrap: wrap;
-    gap: var(--space-2);
-    margin-top: var(--space-2);
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: var(--space-16);
   }
 
-  .pub-network__active[hidden] {
+  .topics__active {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.5em;
+    margin-top: var(--space-12);
+    font-size: var(--size-caption);
+    color: var(--ink-mute);
+  }
+
+  .topics__active[hidden] {
     display: none;
   }
 
-  .pub-network__clear {
-    border: 1px solid var(--color-border-strong);
+  .topics__active-label {
+    font-style: italic;
+  }
+
+  .topics__active-list {
+    color: var(--ink);
+  }
+
+  /* A text button — the only button on the site, and it reads as a link
+     because that's all it does. */
+  .topics__clear {
+    padding: 0;
+    border: 0;
     background: none;
-    padding: 0.2em 0.6em;
-    border-radius: var(--radius);
-    color: var(--color-text-muted);
+    font-family: var(--serif);
+    font-size: var(--size-caption);
+    font-style: italic;
+    color: var(--ink-mute);
     cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: var(--rule-mid);
+    text-underline-offset: 0.18em;
   }
 
-  .pub-network__clear:hover {
-    color: var(--color-accent-strong);
-    border-color: var(--color-accent);
+  .topics__clear:hover {
+    color: var(--ink);
+    text-decoration-color: var(--ink);
   }
 
-  .pub-network__noscript {
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
-    padding: var(--space-2);
-  }
-
-  @media (max-width: 640px) {
-    .pub-network__canvas {
+  @media (max-width: 700px) {
+    .topics__canvas {
       height: 420px;
     }
   }
@@ -161,7 +189,6 @@ const graphData = JSON.stringify({ nodes: topics, edges });
     vx: number;
     vy: number;
     r: number;
-    colorIndex: number;
   }
 
   function readVar(name: string, fallback: string) {
@@ -182,8 +209,6 @@ const graphData = JSON.stringify({ nodes: topics, edges });
     edges: { a: string; b: string; weight: number }[];
   };
   const ctx = canvas.getContext('2d');
-
-  const PALETTE = ['#0a0a0a', '#2b2b2e', '#4a4a4f', '#6b6b70', '#8f8f94', '#b5b5ba'];
   const activeFilters = new Set<string>();
 
   function applyFilters() {
@@ -192,6 +217,11 @@ const graphData = JSON.stringify({ nodes: topics, edges });
       const kws = (card.dataset.keywords ?? '').split('|');
       const matches = activeFilters.size === 0 || kws.some((k) => activeFilters.has(k));
       card.dataset.dimmed = matches ? 'false' : 'true';
+      // Each entry sits in an <li> that carries the hairline rule between
+      // rows — hiding the card alone would leave a stack of bare rules
+      // where the filtered-out papers used to be.
+      const row = card.closest('li');
+      if (row) row.hidden = !matches;
     }
     if (activeBar && activeList) {
       if (activeFilters.size === 0) {
@@ -205,21 +235,15 @@ const graphData = JSON.stringify({ nodes: topics, edges });
   }
 
   if (ctx && raw.nodes.length > 0) {
-    let labelColor = readVar('--color-text', '#14181d');
-    let edgeColor = readVar('--color-border-strong', '#b9c5d1');
-    let accentColor = readVar('--color-accent', '#004c97');
-    const monoFont = readVar('--font-mono', 'ui-monospace, monospace');
+    const inkLine = readVar('--drawn-line', '#4d4c48');
+    const inkMute = readVar('--ink-mute', '#73726c');
+    const inkFaint = readVar('--ink-faint', '#b0aea5');
+    const highlight = readVar('--drawn-orange', '#e08057');
+    const mat = readVar('--paper-tint', '#f5f4ed');
+    const monoFont = readVar('--mono', 'ui-monospace, monospace');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const nodes: Node[] = raw.nodes.map((n, i) => ({
-      ...n,
-      x: 0,
-      y: 0,
-      vx: 0,
-      vy: 0,
-      r: 0,
-      colorIndex: i % PALETTE.length,
-    }));
+    const nodes: Node[] = raw.nodes.map((n) => ({ ...n, x: 0, y: 0, vx: 0, vy: 0, r: 0 }));
     const byLabel = new Map(nodes.map((n) => [n.label, n]));
     const edges = raw.edges
       .map((e) => [byLabel.get(e.a), byLabel.get(e.b), e.weight] as const)
@@ -227,12 +251,12 @@ const graphData = JSON.stringify({ nodes: topics, edges });
 
     let width = 0;
     let height = 0;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     function sizeNodes() {
       const maxCount = Math.max(...nodes.map((n) => n.count));
-      const minR = Math.min(width, height) * 0.024;
-      const maxR = Math.min(width, height) * 0.052;
+      const minR = Math.min(width, height) * 0.018;
+      const maxR = Math.min(width, height) * 0.045;
       for (const n of nodes) {
         n.r = minR + (n.count / maxCount) * (maxR - minR);
       }
@@ -255,8 +279,8 @@ const graphData = JSON.stringify({ nodes: topics, edges });
       const rect = canvas!.getBoundingClientRect();
       width = rect.width;
       height = rect.height;
-      canvas!.width = width * dpr;
-      canvas!.height = height * dpr;
+      canvas!.width = Math.round(width * dpr);
+      canvas!.height = Math.round(height * dpr);
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
       sizeNodes();
       layoutInitial();
@@ -312,10 +336,9 @@ const graphData = JSON.stringify({ nodes: topics, edges });
       }
     }
 
-    // Every label sits below its node at a fixed offset, then this pass
-    // nudges any that collide (by measured text width) further down until
-    // clear — recomputed only after the layout settles, not every frame,
-    // since a stationary graph only needs it done once.
+    // Every label sits below its node at a fixed offset; this pass nudges
+    // any that collide (by measured text width) further down until clear.
+    // Recomputed only after the layout settles, not every frame.
     type LabelPos = { x: number; y: number; w: number };
     const labelPos = new Map<Node, LabelPos>();
     function computeLabelLayout() {
@@ -327,16 +350,17 @@ const graphData = JSON.stringify({ nodes: topics, edges });
       for (const n of byTopY) {
         const text = n.label.length > 20 ? `${n.label.slice(0, 18)}…` : n.label;
         const w = ctx!.measureText(text).width + 8;
-        let y = n.y + n.r + 13;
+        let y = n.y + n.r + 12;
         let guard = 0;
         while (
           guard++ < 8 &&
-          placed.some((p) => Math.abs(p.x - n.x) < (p.w + w) / 2 && Math.abs(p.y - y) < (p.h + h) / 2)
+          placed.some(
+            (p) => Math.abs(p.x - n.x) < (p.w + w) / 2 && Math.abs(p.y - y) < (p.h + h) / 2,
+          )
         ) {
           y += h + 2;
         }
-        const box = { x: n.x, y, w, h };
-        placed.push(box);
+        placed.push({ x: n.x, y, w, h });
         labelPos.set(n, { x: n.x, y, w });
       }
     }
@@ -344,11 +368,13 @@ const graphData = JSON.stringify({ nodes: topics, edges });
     function draw() {
       ctx!.clearRect(0, 0, width, height);
 
+      // Edges first, as hairlines — a topic's connections read as a weave
+      // behind the nodes, not as a web on top of them.
       for (const [a, b, weight] of edges) {
         const near = hovered && (hovered === a || hovered === b);
-        ctx!.strokeStyle = near ? accentColor : edgeColor;
-        ctx!.lineWidth = near ? 2.25 : Math.min(1.1 + weight * 0.35, 2.6);
-        ctx!.globalAlpha = near ? 0.85 : 0.55;
+        ctx!.strokeStyle = near ? highlight : inkLine;
+        ctx!.lineWidth = near ? 1.4 : Math.min(0.6 + weight * 0.2, 1.3);
+        ctx!.globalAlpha = near ? 0.9 : 0.3;
         ctx!.beginPath();
         ctx!.moveTo(a.x, a.y);
         ctx!.lineTo(b.x, b.y);
@@ -356,35 +382,22 @@ const graphData = JSON.stringify({ nodes: topics, edges });
       }
       ctx!.globalAlpha = 1;
 
+      // Open circles: the mat's own color inside, a graphite rim outside.
+      // A selected topic is the one thing on the figure that gets filled.
       for (const n of nodes) {
         const active = activeFilters.has(n.label);
         const isHot = n === hovered || n === dragging;
-        const color = active || isHot ? accentColor : PALETTE[n.colorIndex];
-
-        // Soft glow behind every node — same touch as the Research page graph.
         ctx!.beginPath();
-        ctx!.fillStyle = color;
-        ctx!.globalAlpha = active || isHot ? 0.25 : 0.14;
-        ctx!.arc(n.x, n.y, n.r + (active || isHot ? 9 : 6), 0, Math.PI * 2);
+        ctx!.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx!.fillStyle = active ? highlight : mat;
         ctx!.fill();
-
-        ctx!.beginPath();
-        ctx!.fillStyle = color;
-        ctx!.globalAlpha = active ? 0.95 : isHot ? 0.85 : 0.7;
-        ctx!.arc(n.x, n.y, isHot ? n.r * 1.08 : n.r, 0, Math.PI * 2);
-        ctx!.fill();
-        if (active) {
-          ctx!.lineWidth = 2;
-          ctx!.strokeStyle = color;
-          ctx!.globalAlpha = 1;
-          ctx!.stroke();
-        }
-        ctx!.globalAlpha = 1;
+        ctx!.lineWidth = active || isHot ? 1.6 : 1;
+        ctx!.strokeStyle = active || isHot ? highlight : inkLine;
+        ctx!.stroke();
       }
 
-      // Labels drawn as a separate pass, on top of every node/edge, so a
-      // label is never partially hidden behind a neighboring node.
-      ctx!.font = `10px ${monoFont}`;
+      // Labels last, over everything, each with a halo of the mat color so
+      // it stays legible wherever it lands.
       ctx!.textAlign = 'center';
       ctx!.textBaseline = 'middle';
       for (const n of nodes) {
@@ -393,21 +406,19 @@ const graphData = JSON.stringify({ nodes: topics, edges });
         const active = activeFilters.has(n.label);
         const isHot = n === hovered || n === dragging;
         const text = n.label.length > 20 ? `${n.label.slice(0, 18)}…` : n.label;
-        ctx!.font = `${isHot || active ? '600 ' : ''}10px ${monoFont}`;
-        // A soft halo behind the text keeps it legible over the now-
-        // transparent canvas background, regardless of what's behind it.
+        ctx!.font = `10px ${monoFont}`;
         ctx!.lineWidth = 3;
-        ctx!.strokeStyle = readVar('--color-bg', '#fbfaf8');
-        ctx!.globalAlpha = 0.9;
+        ctx!.strokeStyle = mat;
+        ctx!.globalAlpha = 0.95;
         ctx!.strokeText(text, pos.x, pos.y);
         ctx!.globalAlpha = 1;
-        ctx!.fillStyle = isHot || active ? readVar('--color-text', '#14181d') : labelColor;
+        ctx!.fillStyle = active || isHot ? readVar('--ink', '#1f1e1d') : hovered ? inkFaint : inkMute;
         ctx!.fillText(text, pos.x, pos.y);
       }
     }
 
     function nodeAt(x: number, y: number) {
-      return nodes.find((n) => Math.hypot(n.x - x, n.y - y) <= n.r + 3);
+      return nodes.find((n) => Math.hypot(n.x - x, n.y - y) <= n.r + 4);
     }
 
     function pointerPos(e: PointerEvent) {
@@ -442,9 +453,8 @@ const graphData = JSON.stringify({ nodes: topics, edges });
         dragging.x = Math.min(Math.max(p.x, dragging.r + 4), width - dragging.r - 4);
         dragging.y = Math.min(Math.max(p.y, dragging.r + 4), height - dragging.r - 4);
         showTooltip(dragging, e.clientX, e.clientY);
-        // The graph is otherwise stationary — only nudge neighbors while a
-        // node is actively being dragged, for a live feel without any
-        // perpetual idle animation.
+        // The figure is otherwise stationary — neighbours are only nudged
+        // while a node is actively being dragged.
         if (!reducedMotion) for (let i = 0; i < 3; i++) step();
         draw();
         return;
@@ -505,10 +515,8 @@ const graphData = JSON.stringify({ nodes: topics, edges });
       draw();
     });
 
-    // A topic clicked on Home's Circos graph arrives here as ?topic=... —
-    // pre-select it through the same filter path a direct click on this
-    // graph would use, so following that link actually lands filtered
-    // instead of just on the unfiltered list.
+    // A topic clicked on the Home page wheel arrives here as ?topic=... —
+    // pre-selected through the same path a direct click would take.
     const topicParam = new URLSearchParams(window.location.search).get('topic');
     if (topicParam && byLabel.has(topicParam)) {
       activeFilters.add(topicParam);
@@ -516,18 +524,6 @@ const graphData = JSON.stringify({ nodes: topics, edges });
 
     resize();
     settleAndDraw();
-
-    // The Night Vision toggle (SiteFooter.astro) swaps every color token —
-    // this canvas reads them once at load, so without this it'd keep
-    // rendering the old theme's colors (including the light halo stroke
-    // behind each label, which is meant to match the page background)
-    // until the next drag/resize forced a redraw.
-    window.addEventListener('themechange', () => {
-      labelColor = readVar('--color-text', '#14181d');
-      edgeColor = readVar('--color-border-strong', '#b9c5d1');
-      accentColor = readVar('--color-accent', '#004c97');
-      draw();
-    });
     applyFilters();
   }
 </script>

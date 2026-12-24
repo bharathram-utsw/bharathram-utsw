@@ -28,9 +28,11 @@
       "Reserpine",
       "Sex Differences"
     ],
-    "summary": "Extends earlier work on the drug reserpine into a rat model of autosomal dominant retinitis pigmentosa, finding that female rats respond more strongly \u2014 with better rod and cone preservation and distinct gene-expression changes \u2014 underscoring sex as a variable in retinal therapy research.",
+    "summary": "Extends earlier work on the drug reserpine into a rat model of autosomal dominant retinitis pigmentosa, finding that female rats respond more strongly — with better rod and cone preservation and distinct gene-expression changes — underscoring sex as a variable in retinal therapy research.",
     "image": "/images/publications/song-2025-elife.jpg",
-    "imageAlt": "Bar charts of scotopic and photopic ERG amplitudes and visual-function measures comparing wild-type, vehicle-treated, and reserpine-treated P23H rats"
+    "imageAlt": "Bar charts of scotopic and photopic ERG amplitudes and visual-function measures comparing wild-type, vehicle-treated, and reserpine-treated P23H rats",
+    "pmid": "40231721",
+    "abstract": "Inherited retinal degenerations (IRDs) constitute a group of clinically and genetically diverse vision-impairing disorders. Retinitis pigmentosa (RP), the most common form of IRD, is characterized by gradual dysfunction and degeneration of rod photoreceptors, followed by the loss of cone photoreceptors. Recently, we identified reserpine as a lead molecule for maintaining rod survival in mouse and human retinal organoids as well as in the rd16 mouse, which phenocopy Leber congenital amaurosis caused by mutations in the cilia-centrosomal gene CEP290 (Chen et al., 2023). Here, we show the therapeutic potential of reserpine in a rhodopsin P23H rat model of autosomal dominant RP. At postnatal day (P) 68, when males and females are analyzed together, the reserpine-treated rats exhibit higher rod-derived scotopic b-wave amplitudes compared to the controls with little or no change in scotopic a-wave or cone-derived photopic b-wave. Interestingly, the reserpine-treated female rats display enhanced scotopic a- and b-waves and photopic b-wave responses at P68, along with a better contrast threshold and increased outer nuclear layer thickness. The female rats demonstrate better preservation of both rod and cone photoreceptors following reserpine treatment. Retinal transcriptome analysis reveals sex-specific responses to reserpine, with significant upregulation of phototransduction genes and proteostasis-related pathways, and notably, genes associated with stress response. This study builds upon our previously reported results reaffirming the potential of reserpine for gene-agnostic treatment of IRDs and emphasizes the importance of biological sex in retinal disease research and therapy development."
   },
   {
     "id": "mondal-2024-trends-genetics",
@@ -58,9 +60,12 @@
       "Retina",
       "Aging"
     ],
-    "summary": "A review arguing that the retina's heavy metabolic demands and its epigenome are tightly linked, and that this coupling \u2014 disrupted with age \u2014 helps explain conditions like age-related macular degeneration and glaucoma, pointing toward lifestyle-based interventions.",
+    "summary": "A review arguing that the retina's heavy metabolic demands and its epigenome are tightly linked, and that this coupling — disrupted with age — helps explain conditions like age-related macular degeneration and glaucoma, pointing toward lifestyle-based interventions.",
     "image": "/images/publications/mondal-2024-trends-genetics.jpg",
-    "imageAlt": "Diagram of the epigenome-metabolism nexus, showing DNA methylation and histone marks linked to glycolysis, the TCA cycle, and fatty acid oxidation metabolites that feed back to influence the epigenome"
+    "imageAlt": "Diagram of the epigenome-metabolism nexus, showing DNA methylation and histone marks linked to glycolysis, the TCA cycle, and fatty acid oxidation metabolites that feed back to influence the epigenome",
+    "pmid": "38782642",
+    "abstract": "Intimate links between epigenome modifications and metabolites allude to a crucial role of cellular metabolism in transcriptional regulation. Retina, being a highly metabolic tissue, adapts by integrating inputs from genetic, epigenetic, and extracellular signals. Precise global epigenomic signatures guide development and homeostasis of the intricate retinal structure and function. Epigenomic and metabolic realignment are hallmarks of aging and highlight a link of the epigenome-metabolism nexus with aging-associated multifactorial traits affecting the retina, including age-related macular degeneration and glaucoma. Here, we focus on emerging principles of epigenomic and metabolic control of retinal gene regulation, with emphasis on their contribution to human disease. In addition, we discuss potential mitigation strategies involving lifestyle changes that target the epigenome-metabolome relationship for maintaining retinal function.",
+    "abstractCopyright": "Published by Elsevier Ltd."
   },
   {
     "id": "mondal-2024-iscience",
@@ -94,9 +99,11 @@
       "Liver",
       "Transcriptomics"
     ],
-    "summary": "Feeding mice a high-glycemic diet altered liver gene expression within a month, while the retina only showed comparable metabolic disruption after a full year \u2014 revealing that different tissues adapt to diet-driven blood sugar stress on very different timescales.",
+    "summary": "Feeding mice a high-glycemic diet altered liver gene expression within a month, while the retina only showed comparable metabolic disruption after a full year — revealing that different tissues adapt to diet-driven blood sugar stress on very different timescales.",
     "image": "/images/publications/mondal-2024-iscience.jpg",
-    "imageAlt": "Diagram of the short- and long-term dietary hyperglycemia study design, comparing high- and low-glycemic-index starch diets across short-term and long-term cohorts"
+    "imageAlt": "Diagram of the short- and long-term dietary hyperglycemia study design, comparing high- and low-glycemic-index starch diets across short-term and long-term cohorts",
+    "pmid": "38333717",
+    "abstract": "A high glycemic index (HGI) diet induces hyperglycemia, a risk factor for diseases affecting multiple organ systems. Here, we evaluated tissue-specific adaptations in the liver and retina after feeding HGI diet to mice for 1 or 12 month. In the liver, genes associated with inflammation and fatty acid metabolism were altered within 1 month of HGI diet, whereas 12-month HGI diet-fed group showed dysregulated expression of cytochrome P450 genes and overexpression of lipogenic factors including Srebf1 and Elovl5. In contrast, retinal transcriptome exhibited HGI-related notable alterations in energy metabolism genes only after 12 months. Liver fatty acid profiles in HGI group revealed higher levels of monounsaturated and lower levels of saturated and polyunsaturated fatty acids. Additionally, HGI diet increased blood low-density lipoprotein, and diet-aging interactions affected expression of mitochondrial oxidative phosphorylation genes in the liver and disease-associated genes in retina. Thus, our findings provide new insights into retinal and hepatic adaptive mechanisms to dietary hyperglycemia."
   },
   {
     "id": "mondal-2023-aemb",
@@ -117,9 +124,12 @@
       "Retinal Disease",
       "Therapy"
     ],
-    "summary": "Makes the case for treating inherited retinal diseases as a connected \u201cdiseasome\u201d \u2014 a network of shared genes, proteins, and pathways \u2014 rather than as isolated conditions, arguing this framework could guide gene-agnostic therapies.",
+    "summary": "Makes the case for treating inherited retinal diseases as a connected “diseasome” — a network of shared genes, proteins, and pathways — rather than as isolated conditions, arguing this framework could guide gene-agnostic therapies.",
     "image": "/images/publications/mondal-2023-aemb.jpg",
-    "imageAlt": "Retinal diseasome network diagram linking inherited retinal degeneration pathologies (RP, LCA, AMD, and others) to shared genes, alongside a schematic of the multi-omic interactome framework used to build it"
+    "imageAlt": "Retinal diseasome network diagram linking inherited retinal degeneration pathologies (RP, LCA, AMD, and others) to shared genes, alongside a schematic of the multi-omic interactome framework used to build it",
+    "pmid": "37440030",
+    "abstract": "Inherited retinal degenerations (IRDs) are clinically and genetically heterogenous blinding diseases that manifest through dysfunction of target cells, photoreceptors, and retinal pigment epithelium (RPE) in the retina. Despite knowledge of numerous underlying genetic defects, current therapeutic approaches, including gene centric applications, have had limited success, thereby asserting the need of new directions for basic and translational research. Human diseases have commonalities that can be represented in a network form, called diseasome, which captures relationships among disease genes, proteins, metabolites, and patient meta-data. Clinical and genetic information of IRDs suggest shared relationships among pathobiological factors, making these a model case for network medicine. Characterization of the diseasome would considerably improve our understanding of retinal pathologies and permit better design of targeted therapies for disrupted regions within the integrated disease network. Network medicine in synergy with the ongoing artificial intelligence revolution can boost therapeutic developments, especially gene agnostic treatment opportunities.",
+    "abstractCopyright": "© 2023. The Author(s), under exclusive license to Springer Nature Switzerland AG."
   },
   {
     "id": "chen-2023-elife",
@@ -150,7 +160,9 @@
     ],
     "summary": "A high-throughput drug screen in patient-derived retinal organoids identified reserpine as a molecule that preserves photoreceptors in a ciliopathy model by correcting an imbalance between autophagy and the cell's protein-disposal machinery.",
     "image": "/images/publications/chen-2023-elife.jpg",
-    "imageAlt": "Timeline of retinal organoid differentiation in wild-type and Rd16 organoids, viability and rod-photoreceptor yield over time, and a chemical-library drug-screening pipeline"
+    "imageAlt": "Timeline of retinal organoid differentiation in wild-type and Rd16 organoids, viability and rod-photoreceptor yield over time, and a chemical-library drug-screening pipeline",
+    "pmid": "36975211",
+    "abstract": "Ciliopathies manifest from sensory abnormalities to syndromic disorders with multi-organ pathologies, with retinal degeneration a highly penetrant phenotype. Photoreceptor cell death is a major cause of incurable blindness in retinal ciliopathies. To identify drug candidates to maintain photoreceptor survival, we performed an unbiased, high-throughput screening of over 6000 bioactive small molecules using retinal organoids differentiated from induced pluripotent stem cells (iPSC) of rd16 mouse, which is a model of Leber congenital amaurosis (LCA) type 10 caused by mutations in the cilia-centrosomal gene CEP290. We identified five non-toxic positive hits, including the lead molecule reserpine, which maintained photoreceptor development and survival in rd16 organoids. Reserpine also improved photoreceptors in retinal organoids derived from induced pluripotent stem cells of LCA10 patients and in rd16 mouse retina in vivo. Reserpine-treated patient organoids revealed modulation of signaling pathways related to cell survival/death, metabolism, and proteostasis. Further investigation uncovered dysregulation of autophagy associated with compromised primary cilium biogenesis in patient organoids and rd16 mouse retina. Reserpine partially restored the balance between autophagy and the ubiquitin-proteasome system at least in part by increasing the cargo adaptor p62, resulting in improved primary cilium assembly. Our study identifies effective drug candidates in preclinical studies of CEP290 retinal ciliopathies through cross-species drug discovery using iPSC-derived organoids, highlights the impact of proteostasis in the pathogenesis of ciliopathies, and provides new insights for treatments of retinal neurodegeneration.\n\nLeber congenital amaurosis (LCA) is an inherited disease that affects the eyes and causes sight loss in early childhood, which generally gets worse over time. Individuals with this condition have genetic mutations that result in the death of light-sensitive cells, known as photoreceptors, in a region called the retina at the back of the eye. Patients carrying a genetic change in the gene CEP290 account for 20-25% of all LCA. At present, treatment options are only available for a limited number of patients with LCA. One option is to use small molecules as drugs that may target or bypass the faulty processes within the eye to help the photoreceptors survive in many different forms of LCA and other retinal diseases. However, over 90% of new drug candidates fail the first phase of clinical trials for human diseases. This in part due to the candidates having been developed using cell cultures or animal models that do not faithfully reflect how the human body works. Recent advances in cell and developmental biology are now enabling researchers to use stem cells derived from humans to grow retina tissues in a dish in the laboratory. These tissues, known as retinal organoids, behave in a more similar way to retinas in human eyes than those of traditional animal models. However, the methods for making and maintaining human retinal organoids are time-consuming and labor-intensive, which has so far limited their use in the search for new therapies. To address this challenge, Chen et al. developed a large-scale approach to grow retinal organoids from rd16 mutant mice stem cells (which are a good model for LCA caused by mutations to CEP290) and used the photoreceptors from these organoids to screen over 6,000 existing drugs for their ability to promote the survival of photoreceptors. The experiments found that the drug reserpine, which was previously approved to treat high blood pressure, also helped photoreceptors to survive in the diseased organoids. Reserpine also had a similar effect in retinal organoids derived from human patients with LCA and in the rd16 mice themselves. Further experiments suggest that reserpine may help patients with LCA by partially restoring a process by which the body destroys and recycles old and damaged proteins in the cells. The next steps following on from this work will be to perform further tests to demonstrate that this use of reserpine is safe to enter clinical trials as a treatment for LCA and other similar eye diseases."
   },
   {
     "id": "yang-2023-iscience",
@@ -179,9 +191,12 @@
     "volume": "26",
     "issue": "12",
     "articleNumber": "108411",
-    "summary": "A specialized very-long-chain fatty acid concentrated from fish oil improved cardiometabolic markers and measurable retinal function in mice, acting in part through PPAR signaling \u2014 pointing to a possible dietary supplement for eye health.",
+    "summary": "A specialized very-long-chain fatty acid concentrated from fish oil improved cardiometabolic markers and measurable retinal function in mice, acting in part through PPAR signaling — pointing to a possible dietary supplement for eye health.",
     "image": "/images/publications/yang-2023-iscience.jpg",
-    "imageAlt": "Very-long-chain PUFA time-course and tissue bar charts across plasma, liver, brain, and eye, showing lipid class changes from the dietary fish-oil intervention"
+    "imageAlt": "Very-long-chain PUFA time-course and tissue bar charts across plasma, liver, brain, and eye, showing lipid class changes from the dietary fish-oil intervention",
+    "pmid": "38047069",
+    "abstract": "Very-long-chain polyunsaturated fatty acids (VLCPUFAs; C24-38) constitute a unique class of PUFA that have important biological roles, but the lack of a suitable dietary source has limited research in this field. We produced an n-3 C24-28-rich VLCPUFA-oil concentrated from fish oil to study its bioavailability and physiological functions in C57BL/6J mice. The serum and retinal C24:5 levels increased significantly compared to control after a single-dose gavage, and VLCPUFAs were incorporated into the liver, brain, and eyes after 8-week supplementation. Dietary VLCPUFAs resulted in favorable cardiometabolic changes, and improved electroretinography responses and visual performance. VLCPUFA supplementation changed the expression of genes involved in PPAR signaling pathways. Further in vitro studies demonstrated that the VLCPUFA-oil and chemically synthesized C24:5 are potent agonists for PPARs. The multiple potential beneficial effects of fish oil-derived VLCPUFAs on cardiometabolic risk and eye health in mice support future efforts to develop VLCPUFA-oil into a supplemental therapy.",
+    "abstractCopyright": "© 2023."
   },
   {
     "id": "jiang-2022-hmg",
@@ -213,9 +228,12 @@
       "Photoreceptor Degeneration",
       "Retinal Degeneration"
     ],
-    "summary": "Combined transcriptomics, proteomics, and direct measurements of mitochondrial function in a classic mouse model of inherited blindness to show that metabolic and mitochondrial stress precede \u2014 and likely drive \u2014 photoreceptor cell death, rather than simply following it.",
+    "summary": "Combined transcriptomics, proteomics, and direct measurements of mitochondrial function in a classic mouse model of inherited blindness to show that metabolic and mitochondrial stress precede — and likely drive — photoreceptor cell death, rather than simply following it.",
     "image": "/images/photoreceptor-degeneration-mouse-model.jpg",
-    "imageAlt": "Multi-panel figure showing heatmaps, volcano plots, and pathway enrichment across P6/P10/P14 in WT vs. Pde6b-rd1/rd1 mouse photoreceptors, with a schematic of the disease progression from altered cell cycle to photoreceptor degeneration"
+    "imageAlt": "Multi-panel figure showing heatmaps, volcano plots, and pathway enrichment across P6/P10/P14 in WT vs. Pde6b-rd1/rd1 mouse photoreceptors, with a schematic of the disease progression from altered cell cycle to photoreceptor degeneration",
+    "pmid": "35075486",
+    "abstract": "Retinal diseases exhibit extensive genetic heterogeneity and complex etiology with varying onset and severity. Mutations in over 200 genes can lead to photoreceptor dysfunction and/or cell death in retinal neurodegeneration. To deduce molecular pathways that initiate and/or drive cell death, we adopted a temporal multiomics approach and examined molecular and cellular events in newborn and developing photoreceptors before the onset of degeneration in a widely-used Pde6brd1/rd1 (rd1) mouse, a model of autosomal recessive retinitis pigmentosa caused by PDE6B mutations. Transcriptome profiling of neonatal and developing rods from the rd1 retina revealed early downregulation of genes associated with anabolic pathways and energy metabolism. Quantitative proteomics of rd1 retina showed early changes in calcium signaling and oxidative phosphorylation, with specific partial bypass of complex I electron transfer, which precede the onset of cell death. Concurrently, we detected alterations in central carbon metabolism, including dysregulation of components associated with glycolysis, pentose phosphate and purine biosynthesis. Ex vivo assays of oxygen consumption and transmission electron microscopy validated early and progressive mitochondrial stress and abnormalities in mitochondrial structure and function of rd1 rods. These data uncover mitochondrial overactivation and related metabolic alterations as determinants of early pathology and implicate aberrant calcium signaling as an initiator of higher mitochondrial stress. Our studies thus provide a mechanistic framework with mitochondrial damage and metabolic disruptions as early drivers of photoreceptor cell death in retinal degeneration.",
+    "abstractCopyright": "Published by Oxford University Press 2022."
   },
   {
     "id": "singh-2021-msystems",
@@ -246,7 +264,10 @@
     "issue": "1",
     "summary": "Comparing 141 mycobacterial genomes traced the CRISPR-Cas defense system in the tuberculosis-causing bacterial complex to a horizontal gene transfer event from an environmental relative, with later genome rearrangements explaining strain-to-strain differences.",
     "image": "/images/publications/singh-2021-msystems.jpg",
-    "imageAlt": "Phylogenetic tree of Mycobacteriaceae with CRISPR-Cas system annotations, alongside a phage-host interaction network and CRISPR spacer array comparison across Mycobacterium tuberculosis variants"
+    "imageAlt": "Phylogenetic tree of Mycobacteriaceae with CRISPR-Cas system annotations, alongside a phage-host interaction network and CRISPR spacer array comparison across Mycobacterium tuberculosis variants",
+    "pmid": "33468705",
+    "abstract": "Clustered regularly interspaced short palindromic repeats (CRISPR) and CRISPR-associated (Cas) genes are conserved genetic elements in many prokaryotes, including Mycobacterium tuberculosis, the causative agent of tuberculosis. Although knowledge of CRISPR locus variability has been utilized in M. tuberculosis strain genotyping, its evolutionary path in Mycobacteriaceae is not well understood. In this study, we have performed a comparative analysis of 141 mycobacterial genomes and identified the exclusive presence of the CRISPR-Cas type III-A system in M. tuberculosis complex (MTBC). Our global phylogenetic analysis of CRISPR repeats and Cas10 proteins offers evidence of horizontal gene transfer (HGT) of the CRISPR-Cas module in the last common ancestor of MTBC and Mycobacterium canettii from a Streptococcus-like environmental bacterium. Additionally, our results show that the variation of CRISPR-Cas organization in M. tuberculosis lineages, especially in the Beijing sublineage of lineage 2, is due to the transposition of insertion sequence IS6110 The direct repeat (DR) region of the CRISPR-Cas locus acts as a hot spot for IS6110 insertion. We show in M. tuberculosis H37Rv that the repeat at the 5' end of CRISPR1 of the forward strand is an atypical repeat made up partly of IS-terminal inverted repeat and partly CRISPR DR. By tracing an undetectable spacer sequence in the DR region, the two CRISPR loci could theoretically be joined to reconstruct the ancestral single CRISPR-Cas locus organization, as seen in M. canettii This study retracing the evolutionary events of HGT and IS6110-driven genomic deletions helps us to better understand the strain-specific variations in M. tuberculosis lineages.IMPORTANCE Comparative genomic analysis of prokaryotes has led to a better understanding of the biology of several pathogenic microorganisms. One such clinically important pathogen is M. tuberculosis, the leading cause of bacterial infection worldwide. Recent evidence on the functionality of the CRISPR-Cas system in M. tuberculosis has brought back focus on these conserved genetic elements, present in many prokaryotes. Our study advances understanding of mycobacterial CRISPR-Cas origin and its diversity among the different species. We provide phylogenetic evidence of acquisition of CRISPR-Cas type III-A in the last common ancestor shared between MTBC and M. canettii, by HGT-mediated events. The most likely source of HGT was an environmental Firmicutes bacterium. Genomic mapping of the CRISPR loci showed the IS6110 transposition-driven variations in M. tuberculosis strains. Thus, this study offers insights into events related to the evolution of CRISPR-Cas in M. tuberculosis lineages.",
+    "abstractCopyright": "Copyright © 2021 Singh et al."
   },
   {
     "id": "campello-2021-avs",
@@ -255,7 +276,7 @@
       "Singh N",
       "Advani J",
       "Mondal AK",
-      "Corso-D\u00edaz X",
+      "Corso-Díaz X",
       "Swaroop A"
     ],
     "piHighlight": "Mondal AK",
@@ -274,14 +295,16 @@
       "Metabolism",
       "Intervention"
     ],
-    "summary": "A review of how metabolism and the epigenome shift together as the retina ages, and what that turbulence means for vision loss \u2014 closing with a look at lifestyle changes that might support healthier aging in the eye.",
+    "summary": "A review of how metabolism and the epigenome shift together as the retina ages, and what that turbulence means for vision loss — closing with a look at lifestyle changes that might support healthier aging in the eye.",
     "image": "/images/publications/campello-2021-avs.jpg",
-    "imageAlt": "Nine-panel hallmarks-of-aging diagram overlaid on a retina cross-section, covering cell-cell communication, inflammation, proteostasis, genomic integrity, epigenome, post-transcriptional regulation, metabolism, senescence, and stem cell exhaustion"
+    "imageAlt": "Nine-panel hallmarks-of-aging diagram overlaid on a retina cross-section, covering cell-cell communication, inflammation, proteostasis, genomic integrity, epigenome, post-transcriptional regulation, metabolism, senescence, and stem cell exhaustion",
+    "pmid": "34061570",
+    "abstract": "Multifaceted and divergent manifestations across tissues and cell types have curtailed advances in deciphering the cellular events that accompany advanced age and contribute to morbidities and mortalities. Increase in human lifespan during the past century has heightened awareness of the need to prevent age-associated frailty of neuronal and sensory systems to allow a healthy and productive life. In this review, we discuss molecular and physiological attributes of aging of the retina, with a goal of understanding age-related impairment of visual function. We highlight the epigenome-metabolism nexus and proteostasis as key contributors to retinal aging and discuss lifestyle changes as potential modulators of retinal function. Finally, we deliberate promising intervention strategies for promoting healthy aging of the retina for improved vision."
   },
   {
     "id": "corso-diaz-2020-cellreports",
     "authors": [
-      "Corso-D\u00edaz X",
+      "Corso-Díaz X",
       "Gentry J",
       "Rebernick R",
       "Jaeger C",
@@ -307,9 +330,12 @@
     "volume": "31",
     "issue": "3",
     "articleNumber": "107525",
-    "summary": "Genome-wide methylation mapping of aging mouse rod photoreceptors uncovered thousands of age-related changes concentrated in regulatory regions, several of which tie back to declining mitochondrial function \u2014 linking DNA methylation directly to metabolic aging in the retina.",
+    "summary": "Genome-wide methylation mapping of aging mouse rod photoreceptors uncovered thousands of age-related changes concentrated in regulatory regions, several of which tie back to declining mitochondrial function — linking DNA methylation directly to metabolic aging in the retina.",
     "image": "/images/publications/corso-diaz-2020-cellreports.jpg",
-    "imageAlt": "Diagram of young versus aging rod photoreceptors profiled by whole-genome bisulfite sequencing and RNA-seq, linking methylation and expression changes to glycolysis, OXPHOS, and beta-oxidation network shifts"
+    "imageAlt": "Diagram of young versus aging rod photoreceptors profiled by whole-genome bisulfite sequencing and RNA-seq, linking methylation and expression changes to glycolysis, OXPHOS, and beta-oxidation network shifts",
+    "pmid": "32320661",
+    "abstract": "Aging-associated functional decline is accompanied by alterations in the epigenome. To explore DNA modifications that could influence visual function with age, we perform whole-genome bisulfite sequencing of purified mouse rod photoreceptors at four ages and identify 2,054 differentially methylated regions (DMRs). We detect many DMRs during early stages of aging and in rod regulatory regions, and some of these cluster at chromosomal hotspots, especially on chromosome 10, which includes a longevity interactome. Integration of methylome to age-related transcriptome changes, chromatin signatures, and first-order protein-protein interactions uncover an enrichment of DMRs in altered pathways that are associated with rod function, aging, and energy metabolism. In concordance, we detect reduced basal mitochondrial respiration and increased fatty acid dependency with retinal age in ex vivo assays. Our study reveals age-dependent genomic and chromatin features susceptible to DNA methylation changes in rod photoreceptors and identifies a link between DNA methylation and energy metabolism in aging.",
+    "abstractCopyright": "Published by Elsevier Inc."
   },
   {
     "id": "hargrove-grimes-2020-plosgenetics",
@@ -336,9 +362,11 @@
     "volume": "16",
     "issue": "12",
     "articleNumber": "e1009259",
-    "summary": "Deleting the trafficking gene Rabgef1 in mice disrupted photoreceptor structure and vision almost immediately, with the affected cells showing signs of stalled autophagy \u2014 implicating this endocytic pathway as a new candidate for syndromic retinal disease.",
+    "summary": "Deleting the trafficking gene Rabgef1 in mice disrupted photoreceptor structure and vision almost immediately, with the affected cells showing signs of stalled autophagy — implicating this endocytic pathway as a new candidate for syndromic retinal disease.",
     "image": "/images/publications/hargrove-grimes-2020-plosgenetics.jpg",
-    "imageAlt": "Diagram of the endocytic and autophagy pathway from early endosome to lysosome, with a RabGEF1/RAB5 activation-cycle inset"
+    "imageAlt": "Diagram of the endocytic and autophagy pathway from early endosome to lysosome, with a RabGEF1/RAB5 activation-cycle inset",
+    "pmid": "33362196",
+    "abstract": "Rab-GTPases and associated effectors mediate cargo transport through the endomembrane system of eukaryotic cells, regulating key processes such as membrane turnover, signal transduction, protein recycling and degradation. Using developmental transcriptome data, we identified Rabgef1 (encoding the protein RabGEF1 or Rabex-5) as the only gene associated with Rab GTPases that exhibited strong concordance with retinal photoreceptor differentiation. Loss of Rabgef1 in mice (Rabgef1-/-) resulted in defects specifically of photoreceptor morphology and almost complete loss of both rod and cone function as early as eye opening; however, aberrant outer segment formation could only partly account for visual function deficits. RabGEF1 protein in retinal photoreceptors interacts with Rabaptin-5, and RabGEF1 absence leads to reduction of early endosomes consistent with studies in other mammalian cells and tissues. Electron microscopy analyses reveal abnormal accumulation of macromolecular aggregates in autophagosome-like vacuoles and enhanced immunostaining for LC3A/B and p62 in Rabgef1-/- photoreceptors, consistent with compromised autophagy. Transcriptome analysis of the developing Rabgef1-/- retina reveals altered expression of 2469 genes related to multiple pathways including phototransduction, mitochondria, oxidative stress and endocytosis, suggesting an early trajectory of photoreceptor cell death. Our results implicate an essential role of the RabGEF1-modulated endocytic and autophagic pathways in photoreceptor differentiation and homeostasis. We propose that RabGEF1 and associated components are potential candidates for syndromic traits that include a retinopathy phenotype."
   },
   {
     "id": "brooks-2019-stemcellreports",
@@ -370,7 +398,10 @@
     "pages": "891-905",
     "summary": "Comparing gene activity in lab-grown retinal organoids against real developing retinas pinpointed which signaling steps organoids were missing, and supplementing cultures with DHA and a growth factor produced more mature, functional photoreceptors as a result.",
     "image": "/images/publications/brooks-2019-stemcellreports.jpg",
-    "imageAlt": "Comparison of retinal cell-type birth order and timing in vivo versus retinal organoid differentiation stages, with matching immunostaining and PCA plots"
+    "imageAlt": "Comparison of retinal cell-type birth order and timing in vivo versus retinal organoid differentiation stages, with matching immunostaining and PCA plots",
+    "pmid": "31631019",
+    "abstract": "Stem cell-derived retinal organoids recapitulate many landmarks of in vivo differentiation but lack functional maturation of distinct cell types, especially photoreceptors. Using comprehensive temporal transcriptome analyses, we show that transcriptome shift from postnatal day 6 (P6) to P10, associated with morphogenesis and synapse formation during mouse retina development, was not evident in organoids, and co-expression clusters with similar patterns included different sets of genes. Furthermore, network analysis identified divergent regulatory dynamics between developing retina in vivo and in organoids, with temporal dysregulation of specific signaling pathways and delayed or reduced expression of genes involved in photoreceptor function(s) and survival. Accordingly, addition of docosahexaenoic acid and fibroblast growth factor 1 to organoid cultures specifically promoted the maturation of photoreceptors, including cones. Our study thus identifies regulatory signals deficient in developing retinal organoids and provides experimental validation by producing a more mature retina in vitro, thereby facilitating investigations in disease modeling and therapies.",
+    "abstractCopyright": "Copyright © 2019 The Authors. Published by Elsevier Inc. All rights reserved."
   },
   {
     "id": "chauhan-2018-frontiersmicrobiology",
@@ -397,9 +428,11 @@
     "doi": "https://doi.org/10.3389/fmicb.2018.00118",
     "volume": "9",
     "articleNumber": "118",
-    "summary": "Sequencing gut bacteria across a genetically similar rural Indian population found that traditional Ayurvedic constitution types (\u201cPrakriti\u201d) correspond to real, measurable differences in which microbes are enriched \u2014 suggesting a biological basis for this personalized-medicine framework.",
+    "summary": "Sequencing gut bacteria across a genetically similar rural Indian population found that traditional Ayurvedic constitution types (“Prakriti”) correspond to real, measurable differences in which microbes are enriched — suggesting a biological basis for this personalized-medicine framework.",
     "image": "/images/publications/chauhan-2018-frontiersmicrobiology.jpg",
-    "imageAlt": "Stacked bar charts of gut bacterial phylum abundance (Bacteroidetes, Firmicutes, Others) across Vata, Pitta, and Kapha Prakriti groups"
+    "imageAlt": "Stacked bar charts of gut bacterial phylum abundance (Bacteroidetes, Firmicutes, Others) across Vata, Pitta, and Kapha Prakriti groups",
+    "pmid": "29487572",
+    "abstract": "Heterogeneity amidst healthy individuals at genomic level is being widely acknowledged. This, in turn, is modulated by differential response to environmental cues and treatment regimens, necessitating the need for stratified/personalized therapy. We intend to understand the molecular determinants of Ayurvedic way (ancient Indian system of medicine) of endo-phenotyping individuals into distinct constitution types termed \"Prakriti,\" which forms the basis of personalized treatment. In this study, we explored and analyzed the healthy human gut microbiome structure within three predominant Prakriti groups from a genetically homogenous cohort to discover differentially abundant taxa, using 16S rRNA gene based microbial community profiling. We found Bacteroidetes and Firmicutes as major gut microbial components in varying composition, albeit with similar trend across Prakriti. Multiple species of the core microbiome showed differential abundance within Prakriti types, with gender specific signature taxons. Our study reveals that despite overall uniform composition of gut microbial community, healthy individuals belonging to different Prakriti groups have enrichment of specific bacteria. It highlights the importance of Prakriti based endo-phenotypes to explain the variability amongst healthy individuals in gut microbial flora that have important consequences for an individual's health, disease and treatment."
   },
   {
     "id": "nandy-2018-infectionimmunity",
@@ -427,9 +460,12 @@
     "doi": "https://doi.org/10.1128/IAI.00041-18",
     "volume": "86",
     "issue": "6",
-    "summary": "Infecting fat cells with M. tuberculosis in culture showed the bacteria shift to burning host-derived fatty acids and dial down their own iron uptake \u2014 a survival strategy shaped by the fat- and iron-rich environment of the lesions tuberculosis forms in the body.",
+    "summary": "Infecting fat cells with M. tuberculosis in culture showed the bacteria shift to burning host-derived fatty acids and dial down their own iron uptake — a survival strategy shaped by the fat- and iron-rich environment of the lesions tuberculosis forms in the body.",
     "image": "/images/publications/nandy-2018-infectionimmunity.jpg",
-    "imageAlt": "Confocal and electron micrographs of Mycobacterium tuberculosis-infected preadipocytes and adipocytes over time, with bacterial burden quantification"
+    "imageAlt": "Confocal and electron micrographs of Mycobacterium tuberculosis-infected preadipocytes and adipocytes over time, with bacterial burden quantification",
+    "pmid": "29632245",
+    "abstract": "Mycobacterium tuberculosis, a successful human pathogen, utilizes multiple carbon sources from the host but adapts to a fatty-acid-rich environment in vivo We sought to delineate the physiologic response of M. tuberculosis to a lipid-rich environment by using differentiated adipocytes as a model system. Global transcriptome profiling based on RNA sequencing was performed for bacilli from infected adipocytes and preadipocytes. Genes involved in de novo fatty acid synthesis were downregulated, while those predicted to be involved in triglyceride biosynthesis were upregulated, in bacilli isolated from adipocytes, indicating reliance on host-derived fatty acids. Transcription factor network analysis indicated suppression of IdeR-regulated genes, suggesting decreased iron uptake by M. tuberculosis in the adipocyte model. This suppression of iron uptake coincided with higher ferritin and iron levels in adipocytes than in preadipocytes. In accord with the role of iron in mediating oxidative stress, we observed upregulation of genes involved in mitigating oxidative stress in M. tuberculosis isolated from adipocytes. We provide evidence that oleic acid, a major host-derived fatty acid, helps reduce the bacterial cytoplasm, thereby providing a safe haven for an M. tuberculosis mutant that is sensitive to iron-mediated oxidative stress. Via an independent mechanism, host ferritin is also able to rescue the growth of this mutant. Our work highlights the inherent synergy between macronutrients and micronutrients of the host environment that converge to provide resilience to the pathogen. This complex synergy afforded by the adipocyte model of infection will aid in the identification of genes required by M. tuberculosis in a caseous host environment.",
+    "abstractCopyright": "Copyright © 2018 Nandy et al."
   },
   {
     "id": "mondal-2017-gbe",
@@ -443,7 +479,7 @@
       "et al."
     ],
     "piHighlight": "Mondal AK",
-    "title": "Comparative Genomics of Host\u2013Symbiont and Free-Living Oceanobacillus Species",
+    "title": "Comparative Genomics of Host–Symbiont and Free-Living Oceanobacillus Species",
     "journal": "Genome Biology and Evolution",
     "year": 2017,
     "type": "journal-article",
@@ -457,9 +493,12 @@
     "volume": "9",
     "issue": "5",
     "pages": "1175-1182",
-    "summary": "Sequencing a gut-dwelling Oceanobacillus strain and comparing it against free-living relatives identified specific genes \u2014 including transporters and signaling components \u2014 that distinguish bacteria adapted to living inside a host from those living independently in the environment.",
+    "summary": "Sequencing a gut-dwelling Oceanobacillus strain and comparing it against free-living relatives identified specific genes — including transporters and signaling components — that distinguish bacteria adapted to living inside a host from those living independently in the environment.",
     "image": "/images/publications/mondal-2017-gbe.jpg",
-    "imageAlt": "Phylogenetic tree of Oceanobacillus species, with host-associated strains and free-living strains marked separately, alongside bootstrap support values"
+    "imageAlt": "Phylogenetic tree of Oceanobacillus species, with host-associated strains and free-living strains marked separately, alongside bootstrap support values",
+    "pmid": "28460092",
+    "abstract": "Survival in a given environment requires specific functions, so genomic variation is anticipated within in individual taxonomic groups that exhibit a large diversity in lifestyles. In this study, we sequence and assemble the genome of Oceanobacillus faecalis strain HM6, a resident of the human gut. Using the genus Oceanobacillus and the HM6 draft genome sequence, we explore the functional requirements for survival in a symbiotic arrangement within the human gut, in contrast to free living in the environment. Comparative genomics of seven available Oceanobacillus complete genomes highlight a genomically heterogeneous group. Our analysis did not find strict phylogenetic separation between free-living and host-symbiont Oceanobacillus members. By comparing functional gene content between host-associated and free-living species, we identified candidate genes that are potentially involved in symbiotic lifestyles, including phosphotransferase genes, transporters and two component response regulators. This study summarizes genomic and phylogenetic differences in the Oceanobacillus genus. Additionally, we highlight functions that may be key for survival in the human gut community.",
+    "abstractCopyright": "© The Author 2017. Published by Oxford University Press on behalf of the Society for Molecular Biology and Evolution."
   },
   {
     "id": "kumar-2016-proteomics",
@@ -484,7 +523,10 @@
     "volume": "16",
     "issue": "2",
     "pages": "226-40",
-    "summary": "A survey arguing that most microbial genome annotation effort has focused on a handful of well-studied bacterial groups, and that applying proteomics-guided gene-finding to the many under-sequenced phyla would likely uncover genes missed by standard computational annotation."
+    "summary": "A survey arguing that most microbial genome annotation effort has focused on a handful of well-studied bacterial groups, and that applying proteomics-guided gene-finding to the many under-sequenced phyla would likely uncover genes missed by standard computational annotation.",
+    "pmid": "26773550",
+    "abstract": "Sustainable innovations in sequencing technologies have resulted in a torrent of microbial genome sequencing projects. However, the prokaryotic genomes sequenced so far are unequally distributed along their phylogenetic tree; few phyla contain the majority, the rest only a few representatives. Accurate genome annotation lags far behind genome sequencing. While automated computational prediction, aided by comparative genomics, remains a popular choice for genome annotation, substantial fraction of these annotations are erroneous. Proteogenomics utilizes protein level experimental observations to annotate protein coding genes on a genome wide scale. Benefits of proteogenomics include discovery and correction of gene annotations regardless of their phylogenetic conservation. This not only allows detection of common, conserved proteins but also the discovery of protein products of rare genes that may be horizontally transferred or taxonomy specific. Chances of encountering such genes are more in rare phyla that comprise a small number of complete genome sequences. We collated all bacterial and archaeal proteogenomic studies carried out to date and reviewed them in the context of genome sequencing projects. Here, we present a comprehensive list of microbial proteogenomic studies, their taxonomic distribution, and also urge for targeted proteogenomics of underexplored taxa to build an extensive reference of protein coding genes.",
+    "abstractCopyright": "© 2015 WILEY-VCH Verlag GmbH & Co. KGaA, Weinheim."
   },
   {
     "id": "maji-2015-scientificreports",
@@ -513,9 +555,11 @@
     "doi": "https://doi.org/10.1038/srep15214",
     "volume": "5",
     "articleNumber": "15214",
-    "summary": "Profiling infected lymph nodes from tuberculosis patients found a distinct inflammatory and tissue-damage signature \u2014 including a specific immune gene running high \u2014 that differs from the lipid-handling changes seen in lung tuberculosis, offering an early molecular picture of this form of the disease.",
+    "summary": "Profiling infected lymph nodes from tuberculosis patients found a distinct inflammatory and tissue-damage signature — including a specific immune gene running high — that differs from the lipid-handling changes seen in lung tuberculosis, offering an early molecular picture of this form of the disease.",
     "image": "/images/publications/maji-2015-scientificreports.jpg",
-    "imageAlt": "Four histology panels of tuberculosis-infected lymph node tissue sections, annotated with arrows marking granuloma features"
+    "imageAlt": "Four histology panels of tuberculosis-infected lymph node tissue sections, annotated with arrows marking granuloma features",
+    "pmid": "26469538",
+    "abstract": "Extrapulmonary manifestations constitute 15 to 20% of tuberculosis cases, with lymph node tuberculosis (LNTB) as the most common form of infection. However, diagnosis and treatment advances are hindered by lack of understanding of LNTB biology. To identify host response, Mycobacterium tuberculosis infected lymph nodes from LNTB patients were studied by means of transcriptomics and quantitative proteomics analyses. The selected targets obtained by comparative analyses were validated by quantitative PCR and immunohistochemistry. This approach provided expression data for 8,728 transcripts and 102 proteins, differentially regulated in the infected human lymph node. Enhanced inflammation with upregulation of T-helper1-related genes, combined with marked dysregulation of matrix metalloproteinases, indicates tissue damage due to high immunoactivity at infected niche. This expression signature was accompanied by significant upregulation of an immunoregulatory gene, leukotriene A4 hydrolase, at both transcript and protein levels. Comparative transcriptional analyses revealed LNTB-specific perturbations. In contrast to pulmonary TB-associated increase in lipid metabolism, genes involved in fatty-acid metabolism were found to be downregulated in LNTB suggesting differential lipid metabolic signature. This study investigates the tissue molecular signature of LNTB patients for the first time and presents findings that indicate the possible mechanism of disease pathology through dysregulation of inflammatory and tissue-repair processes."
   },
   {
     "id": "kumar-2014-proteomics",
@@ -540,7 +584,10 @@
     "volume": "14",
     "issue": "23-24",
     "pages": "2790-4",
-    "summary": "Reanalyzing existing proteomics data for a model methanol-metabolizing bacterium turned up 29 previously unannotated genes and corrected dozens more, including one likely acquired from a distantly related organism."
+    "summary": "Reanalyzing existing proteomics data for a model methanol-metabolizing bacterium turned up 29 previously unannotated genes and corrected dozens more, including one likely acquired from a distantly related organism.",
+    "pmid": "25158906",
+    "abstract": "Proteogenomics involves the use of MS to refine annotation of protein-coding genes and discover genes in a genome. We carried out comprehensive proteogenomic analysis of Methylobacterium extorquens AM1 (ME-AM1) from publicly available proteomics data with a motive to improve annotation for methylotrophs; organisms capable of surviving in reduced carbon compounds such as methanol. Besides identifying 2482(50%) proteins, 29 new genes were discovered and 66 annotated gene models were revised in ME-AM1 genome. One such novel gene is identified with 75 peptides, lacks homolog in other methylobacteria but has glycosyl transferase and lipopolysaccharide biosynthesis protein domains, indicating its potential role in outer membrane synthesis. Many novel genes are present only in ME-AM1 among methylobacteria. Distant homologs of these genes in unrelated taxonomic classes and low GC-content of few genes suggest lateral gene transfer as a potential mode of their origin. Annotations of methylotrophy related genes were also improved by the discovery of a short gene in methylotrophy gene island and redefining a gene important for pyrroquinoline quinone synthesis, essential for methylotrophy. The combined use of proteogenomics and rigorous bioinformatics analysis greatly enhanced the annotation of protein-coding genes in model methylotroph ME-AM1 genome.",
+    "abstractCopyright": "© 2014 WILEY-VCH Verlag GmbH & Co. KGaA, Weinheim."
   },
   {
     "id": "narang-2014-gbe",
@@ -567,9 +614,12 @@
     "volume": "6",
     "issue": "12",
     "pages": "3171-81",
-    "summary": "An Indian population descended from African ancestors and living in a high-salinity region carries an unusually large number of structural genome variants, some enriched near genes for ion transport \u2014 consistent with these variants helping the population adapt to a harsh local environment.",
+    "summary": "An Indian population descended from African ancestors and living in a high-salinity region carries an unusually large number of structural genome variants, some enriched near genes for ion transport — consistent with these variants helping the population adapt to a harsh local environment.",
     "image": "/images/publications/narang-2014-gbe.jpg",
-    "imageAlt": "Boxplot comparing copy-number-variant sizes across the admixed Indian population and reference African, Indian, and European populations"
+    "imageAlt": "Boxplot comparing copy-number-variant sizes across the admixed Indian population and reference African, Indian, and European populations",
+    "pmid": "25398783",
+    "abstract": "Admixture mapping has been enormously resourceful in identifying genetic variations linked to phenotypes, adaptation, and diseases. In this study through analysis of copy number variable regions (CNVRs), we report extensive restructuring in the genomes of the recently admixed African-Indian population (OG-W-IP) that inhabits a highly saline environment in Western India. The study included subjects from OG-W-IP (OG), five different Indian and three HapMap populations that were genotyped using Affymetrix version 6.0 arrays. Copy number variations (CNVs) detected using Birdsuite were used to define CNVRs. Population structure with respect to CNVRs was delineated using random forest approach. OG genomes have a surprising excess of CNVs in comparison to other studied populations. Individual ancestry proportions computed using STRUCTURE also reveals a unique genetic component in OGs. Population structure analysis with CNV genotypes indicates OG to be distant from both the African and Indian ancestral populations. Interestingly, it shows genetic proximity with respect to CNVs to only one Indian population IE-W-LP4, which also happens to reside in the same geographical region. We also observe a significant enrichment of molecular processes related to ion binding and receptor activity in genes encompassing OG-specific CNVRs. Our results suggest that retention of CNVRs from ancestral natives and de novo acquisition of CNVRs could accelerate the process of adaptation especially in an extreme environment. Additionally, this population would be enormously useful for dissecting genes and delineating the involvement of CNVs in salt adaptation.",
+    "abstractCopyright": "© The Author(s) 2014. Published by Oxford University Press on behalf of the Society for Molecular Biology and Evolution."
   },
   {
     "id": "mishra-2013-plosone",
@@ -600,7 +650,9 @@
     "articleNumber": "e69985",
     "summary": "Using atomic force microscopy, this study showed that a tuberculosis-bacterium protein called mIHF packages the bacterial genome by physically bending DNA, playing a role in chromosome organization similar to a well-known E. coli protein despite the two having evolved separately.",
     "image": "/images/publications/mishra-2013-plosone.jpg",
-    "imageAlt": "Genome annotation tracks, mass-spectrometry peptide coverage, and sequencing-read coverage plots around the Rv1388 gene, with a western blot below"
+    "imageAlt": "Genome annotation tracks, mass-spectrometry peptide coverage, and sequencing-read coverage plots around the Rv1388 gene, with a western blot below",
+    "pmid": "23922883",
+    "abstract": "The bacterial chromosomal DNA is folded into a compact structure called as 'nucleoid' so that the bacterial genome can be accommodated inside the cell. The shape and size of the nucleoid are determined by several factors including DNA supercoiling, macromolecular crowding and nucleoid associated proteins (NAPs). NAPs bind to different sites of the genome in sequence specific or non-sequence specific manner and play an important role in DNA compaction as well as regulation. Until recently, few NAPs have been discovered in mycobacteria owing to poor sequence similarities with other histone-like proteins of eubacteria. Several putative NAPs have now been identified in Mycobacteria on the basis of enriched basic residues or histone-like \"PAKK\" motifs. Here, we investigate mycobacterial Integration Host Factor (mIHF) for its architectural roles as a NAP using atomic force microscopy and DNA compaction experiments. We demonstrate that mIHF binds DNA in a non-sequence specific manner and compacts it by a DNA bending mechanism. AFM experiments also indicate a dual architectural role for mIHF in DNA compaction as well as relaxation. These results suggest a convergent evolution in the mechanism of E. coli and mycobacterial IHF in DNA compaction."
   },
   {
     "id": "vashisht-2012-plosone",
@@ -629,8 +681,10 @@
     "volume": "7",
     "issue": "7",
     "articleNumber": "e39808",
-    "summary": "A crowdsourced, community-curated effort mapped over 2,500 protein interactions across the tuberculosis bacterium's genome, using the resulting network to flag candidate drug targets \u2014 five of which were later independently confirmed in the lab.",
+    "summary": "A crowdsourced, community-curated effort mapped over 2,500 protein interactions across the tuberculosis bacterium's genome, using the resulting network to flag candidate drug targets — five of which were later independently confirmed in the lab.",
     "image": "/images/publications/vashisht-2012-plosone.jpg",
-    "imageAlt": "Diagram contrasting the crowdsourced social network of curators with the resulting biological interactome-analysis pipeline for Mycobacterium tuberculosis"
+    "imageAlt": "Diagram contrasting the crowdsourced social network of curators with the resulting biological interactome-analysis pipeline for Mycobacterium tuberculosis",
+    "pmid": "22808064",
+    "abstract": "A decade since the availability of Mycobacterium tuberculosis (Mtb) genome sequence, no promising drug has seen the light of the day. This not only indicates the challenges in discovering new drugs but also suggests a gap in our current understanding of Mtb biology. We attempt to bridge this gap by carrying out extensive re-annotation and constructing a systems level protein interaction map of Mtb with an objective of finding novel drug target candidates. Towards this, we synergized crowd sourcing and social networking methods through an initiative 'Connect to Decode' (C2D) to generate the first and largest manually curated interactome of Mtb termed 'interactome pathway' (IPW), encompassing a total of 1434 proteins connected through 2575 functional relationships. Interactions leading to gene regulation, signal transduction, metabolism, structural complex formation have been catalogued. In the process, we have functionally annotated 87% of the Mtb genome in context of gene products. We further combine IPW with STRING based network to report central proteins, which may be assessed as potential drug targets for development of drugs with least possible side effects. The fact that five of the 17 predicted drug targets are already experimentally validated either genetically or biochemically lends credence to our unique approach."
   }
 ]
